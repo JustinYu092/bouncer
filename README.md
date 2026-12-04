@@ -9,6 +9,24 @@
   <a href="https://github.com/JustinYu092/bouncer/releases">Releases</a>
 </p>
 
+```mermaid
+flowchart LR
+    accTitle: How Bouncer checks a fetched page
+    accDescr: A local check returns one of three outcomes. Pass sends content onward, warn keeps content with a finding, and block returns a short verdict.
+    page([Fetched page]) --> gate{{Bouncer}}
+    gate --> pass["Pass · Send to model"]
+    gate --> warn["Warn · Keep with finding"]
+    gate --> block["Block · Return verdict"]
+    classDef gateStyle fill:#134e4a,stroke:#2dd4bf,color:#ffffff,stroke-width:3px
+    classDef passStyle fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef warnStyle fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef blockStyle fill:#ffe4e6,stroke:#be123c,color:#881337
+    class gate gateStyle
+    class pass passStyle
+    class warn warnStyle
+    class block blockStyle
+```
+
 ### Check a page
 
 Even a login wall can return `200 OK`. Bouncer checks the page locally and tells your app whether to pass it to the model.
@@ -224,16 +242,6 @@ match:
 and live in `rules/sites/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it decides
-
-```mermaid
-flowchart LR
-    A[Web response] --> B{Bouncer}
-    B -->|Pass| C[LLM / Agent]
-    B -->|Block| D[Short verdict]
-    B -->|Warn| E[Content + finding]
-    classDef gate fill:#0f766e,stroke:#14b8a6,color:#fff
-    class B gate
-```
 
 1. Status code and known block headers (`cf-mitigated: challenge`)
 2. YAML rules, site-specific first
