@@ -1,8 +1,17 @@
-# Bouncer
+<h1 align="center">Bouncer</h1>
 
-Even a `200 OK` response can be a CAPTCHA, a login wall, or an empty page. Bouncer checks the content locally before you send it to an LLM.
+<p align="center">Catch CAPTCHAs, login walls, and empty pages before they reach your LLM.</p>
 
-[![Release](https://img.shields.io/github/v/release/JustinYu092/bouncer?style=flat-square&color=0d9488)](https://github.com/JustinYu092/bouncer/releases)　[Install](#get-started) · [Python API](#three-ways-to-use-it) · [Benchmarks](#accuracy)
+<p align="center">
+  <a href="#get-started"><strong>Get started →</strong></a> &nbsp;·&nbsp;
+  <a href="#three-ways-to-use-it">Python API</a> &nbsp;·&nbsp;
+  <a href="#accuracy">Benchmarks</a> &nbsp;·&nbsp;
+  <a href="https://github.com/JustinYu092/bouncer/releases">Releases</a>
+</p>
+
+### Check a page
+
+Even a login wall can return `200 OK`. Bouncer checks the page locally and tells your app whether to pass it to the model.
 
 ```python
 from bouncer import check
