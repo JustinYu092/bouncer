@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.3] - 2026-12-05
+
+- 20 new labeled samples in the corpus, with the rules they needed.
+
 ## [0.2.2] - 2026-12-05
 
 - 27 new labeled samples in the corpus, with the rules they needed.
