@@ -1,4 +1,4 @@
-<h1 align="center">Bouncer</h1>
+<h1 align="center"><img src="./bouncer-banner.svg" width="100%" alt="Bouncer — an article passes and a login wall is blocked, even when both return HTTP 200 OK." /></h1>
 
 <p align="center">Catch CAPTCHAs, login walls, and empty pages before they reach your LLM.</p>
 
@@ -9,36 +9,13 @@
   <a href="https://github.com/JustinYu092/bouncer/releases">Releases</a>
 </p>
 
-```mermaid
-flowchart LR
-    accTitle: How Bouncer checks a fetched page
-    accDescr: A local check returns one of three outcomes. Pass sends content onward, warn keeps content with a finding, and block returns a short verdict.
-    page([Fetched page]) --> gate{{Bouncer}}
-    gate --> pass["Pass · Send to model"]
-    gate --> warn["Warn · Keep with finding"]
-    gate --> block["Block · Return verdict"]
-    classDef gateStyle fill:#134e4a,stroke:#2dd4bf,color:#ffffff,stroke-width:3px
-    classDef passStyle fill:#dcfce7,stroke:#15803d,color:#14532d
-    classDef warnStyle fill:#fef3c7,stroke:#b45309,color:#78350f
-    classDef blockStyle fill:#ffe4e6,stroke:#be123c,color:#881337
-    class gate gateStyle
-    class pass passStyle
-    class warn warnStyle
-    class block blockStyle
-```
+### Check a saved page
 
-### Check a page
+Example verdict for a saved Cloudflare challenge page:
 
-Even a login wall can return `200 OK`. Bouncer checks the page locally and tells your app whether to pass it to the model.
-
-```python
-from bouncer import check
-
-verdict = check(page_text, url=url, status_code=status)
-if verdict.ok:
-    answer = llm(page_text)
-else:
-    print(verdict)  # BLOCK blocked (0.97): Cloudflare "checking your browser" challenge page
+```console
+$ bouncer check page.html
+BLOCK blocked (0.97): Cloudflare "checking your browser" challenge page
 ```
 
 ## Get started
@@ -119,6 +96,16 @@ the real pages. List the ones Bouncer rejected and why.
 ## Three ways to use it
 
 ### 1. Check text yourself
+
+```python
+from bouncer import check
+
+verdict = check(page_text, url=url, status_code=status)
+if verdict.ok:
+    answer = llm(page_text)
+else:
+    print(verdict)  # BLOCK blocked (0.97): Cloudflare "checking your browser" challenge page
+```
 
 Use `check()`. It returns a `Verdict`:
 
@@ -271,6 +258,24 @@ Site-only rules add `url_contains: [example.com]` and live in `rules/sites/`.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it decides
+
+```mermaid
+flowchart LR
+    accTitle: How Bouncer checks a fetched page
+    accDescr: A local check returns one of three outcomes. Pass sends content onward, warn keeps content with a finding, and block returns a short verdict.
+    page([Fetched page]) --> gate{{Bouncer}}
+    gate --> pass["Pass · Send to model"]
+    gate --> warn["Warn · Keep with finding"]
+    gate --> block["Block · Return verdict"]
+    classDef gateStyle fill:#134e4a,stroke:#2dd4bf,color:#ffffff,stroke-width:3px
+    classDef passStyle fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef warnStyle fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef blockStyle fill:#ffe4e6,stroke:#be123c,color:#881337
+    class gate gateStyle
+    class pass passStyle
+    class warn warnStyle
+    class block blockStyle
+```
 
 1. Status code and known block headers (`cf-mitigated: challenge`)
 2. YAML rules, site-specific first
