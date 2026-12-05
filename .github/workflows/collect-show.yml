@@ -1,17 +1,18 @@
-name: Show collected pages
+name: Review collected pages
 
-# Prints chosen pages from an earlier "Collect pages" run (HTML trimmed) into the
-# log, so they can be reviewed and trimmed into corpus samples.
+# Re-checks the pages from earlier "Collect pages" runs with the current rules and
+# prints the review to the log (no URLs given), or prints chosen pages with their
+# HTML trimmed (URLs given), so they can be turned into corpus samples.
 
 on:
   workflow_dispatch:
     inputs:
-      run_id:
-        description: Run id of a "Collect pages" run
+      run_ids:
+        description: Run ids of "Collect pages" runs, space-separated
         required: true
       urls:
-        description: Space-separated URLs
-        required: true
+        description: Space-separated URLs to print (empty = review everything)
+        default: ""
 
 permissions:
   contents: read
@@ -26,13 +27,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -e .
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: crawl-shard-*
-          path: crawl
-          merge-multiple: true
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          for id in $RUN_IDS; do
+            gh run download "$id" -R "${{ github.repository }}" -p 'crawl-shard-*' -D "crawl/$id"
+          done
       - env:
           URLS: ${{ inputs.urls }}
-        run: python benchmarks/crawl.py show crawl $URLS
+        run: |
+          if [ -z "$URLS" ]; then python benchmarks/crawl.py summary crawl
+          else python benchmarks/crawl.py show crawl $URLS; fi

@@ -161,6 +161,16 @@ def summary(args) -> int:
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             rows.extend(json.loads(line) for line in fh)
     fetched = [r for r in rows if "html" in r]
+    for r in fetched:  # re-check with the rules as they are now, not as they were at crawl time
+        v = bouncer.check(
+            r["html"],
+            url=r["url"],
+            final_url=r.get("final"),
+            status_code=r.get("status"),
+            headers=r.get("headers") or {},
+            mode="warn",
+        )
+        r.update(category=v.category, rule=v.rule_id, blocked=v.flagged and v.confidence >= 0.7)
     cats = Counter(r.get("category") or "ok" for r in fetched)
     blocked = sum(1 for r in fetched if r.get("blocked"))
     skipped = Counter(r["skipped"] for r in rows if r.get("skipped"))
