@@ -208,8 +208,10 @@ def summary(args) -> int:
     for r in sorted(review, key=lambda r: (r["category"] or "", r["url"])):
         if r["category"]:
             b = "BLOCK" if r["blocked"] else "warn "
+            pv = r["preview"][:100].replace("\n", " ")
             print(
-                f"{b} {r['category']:<12} {r['rule'] or '':<28} {r['url']} -> {(r['final'] or '')[:80]}"
+                f"{b} {r['category']:<12} {r['rule'] or '':<28} {r['url']} -> "
+                f"{(r['final'] or '')[:80]} | {r['len']} | {(r['title'] or '')[:40]} | {pv}"
             )
     print("\n== passed, worth a look")
     for r in sorted(review, key=lambda r: r["len"]):
