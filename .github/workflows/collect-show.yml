@@ -1,0 +1,38 @@
+name: Show collected pages
+
+# Prints chosen pages from an earlier "Collect pages" run (HTML trimmed) into the
+# log, so they can be reviewed and trimmed into corpus samples.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run id of a "Collect pages" run
+        required: true
+      urls:
+        description: Space-separated URLs
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: crawl-shard-*
+          path: crawl
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: python benchmarks/crawl.py show crawl $URLS

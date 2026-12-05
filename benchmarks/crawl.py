@@ -8,6 +8,7 @@ split into shards so 10,000 sites take well under an hour.
     pip install -e . playwright && python -m playwright install chromium
     python benchmarks/crawl.py run benchmarks/urls/na-10k.txt --shard 0 --shards 20 --out crawl/
     python benchmarks/crawl.py summary crawl/            # counts + crawl/review.json
+    python benchmarks/crawl.py show crawl/ https://example.com/   # one page, to make a sample
 
 Manners: one visit per site (homepage only), robots.txt is honoured, at most
 --concurrency pages at once. Pages that look like adult content are not kept.
@@ -37,6 +38,12 @@ import bouncer  # noqa: E402
 from bouncer.text import visible_text  # noqa: E402
 
 MAX_HTML = 400_000
+HINTS = re.compile(
+    r"error|denied|blocked|forbidden|captcha|robot|human|verify|security check|sign in|log ?in|"
+    r"password|unavailable|not available|maintenance|expired|for sale|parked|suspended|seized|"
+    r"closed|redirect|something went wrong|try again|javascript|enable js|access",
+    re.I,
+)
 KEEP_HEADERS = ("server", "cf-mitigated", "x-datadome", "x-amz-cf-pop", "content-type", "location")
 ADULT_TEXT = re.compile(
     r"\bporn|\bxxx\b|\bsex\b|sexy|nude|nsfw|\bescort|onlyfans|hentai|camgirl|live cams|"
@@ -182,6 +189,32 @@ def summary(args) -> int:
     (args.dir / "review.json").write_text(
         json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8"
     )
+    # Printed too, so the list can be read from the job log.
+    print("\n== flagged")
+    for r in sorted(review, key=lambda r: (r["category"] or "", r["url"])):
+        if r["category"]:
+            b = "BLOCK" if r["blocked"] else "warn "
+            print(
+                f"{b} {r['category']:<12} {r['rule'] or '':<28} {r['url']} -> {(r['final'] or '')[:80]}"
+            )
+    print("\n== passed, worth a look")
+    for r in sorted(review, key=lambda r: r["len"]):
+        if not r["category"] and (r["len"] < 400 or HINTS.search(r["preview"][:300])):
+            pv = r["preview"][:140].replace("\n", " ")
+            print(f"{r['len']:>6} {r['status']} {r['url']} | {(r['title'] or '')[:50]} | {pv}")
+    return 0
+
+
+def show(args) -> int:
+    """Print chosen pages (HTML trimmed) as JSON lines, to turn into corpus samples."""
+    want = {u.rstrip("/") for u in args.urls}
+    for f in sorted(args.dir.glob("**/shard-*.jsonl.gz")):
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                if (r.get("url") or "").rstrip("/") in want and "html" in r:
+                    r["html"] = r["html"][: args.max_html]
+                    print("SAMPLE " + json.dumps(r, ensure_ascii=False))
     return 0
 
 
@@ -198,8 +231,14 @@ def main() -> int:
     r.add_argument("--timeout", type=int, default=30, help="seconds per page")
     s = sub.add_parser("summary")
     s.add_argument("dir", type=Path)
+    w = sub.add_parser("show")
+    w.add_argument("dir", type=Path)
+    w.add_argument("urls", nargs="+")
+    w.add_argument("--max-html", type=int, default=60_000)
     args = ap.parse_args()
-    return asyncio.run(run(args)) if args.cmd == "run" else summary(args)
+    if args.cmd == "run":
+        return asyncio.run(run(args))
+    return summary(args) if args.cmd == "summary" else show(args)
 
 
 if __name__ == "__main__":
