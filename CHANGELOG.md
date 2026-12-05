@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
+
 ## [0.2.4] - 2026-12-05
 
 - 36 new labeled samples in the corpus, with the rules they needed.
@@ -12,7 +14,6 @@
 - Chinese hosting-panel default pages ("站点创建成功") count as `empty`; "An unexpected error occurred. Please refresh the page" counts as `http_error`.
 - Login redirects also recognise `iniciar-sesion`, `anmelden` and `connexion` paths.
 - 14 more real samples from a 140-site run.
-- AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
 
 ## [0.2.3] - 2026-12-05
 
