@@ -1,7 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.2] - 2026-12-05
 
+- 27 new labeled samples in the corpus, with the rules they needed.
 - Landing on a sign-in page after a redirect (`/login`, `/Account/Login`, `/v3/signin`, `login.microsoftonline.com`, ...) is `login_wall` when the page is short. Asking for a login page directly still passes.
 - A page title an adapter puts back no longer counts as page text, so a Firecrawl result with a title and no content is `empty`.
 - New rules from a 510-site Firecrawl run: BytePlus and Spanish reCAPTCHA security checks, ShieldSquare CAPTCHA, law-enforcement domain seizures, Namecheap parked pages, bare "Index of /" listings, Google "That's an error." pages, "Something went wrong. Wait a moment and try again", and "If you are not automatically redirected" stubs.
