@@ -16,6 +16,9 @@ on:
       limit:
         description: URLs per shard (0 = all)
         default: "0"
+      only:
+        description: Run only these shard numbers (e.g. "0 4"), to redo failed ones
+        default: ""
 
 permissions:
   contents: read
@@ -31,7 +34,9 @@ jobs:
         run: |
           n=$(( ${{ inputs.shards }} > 20 ? 20 : ${{ inputs.shards }} ))
           echo "n=$n" >> "$GITHUB_OUTPUT"
-          echo "shards=$(python3 -c "print(list(range($n)))")" >> "$GITHUB_OUTPUT"
+          only="${{ inputs.only }}"
+          if [ -n "$only" ]; then list="[$(echo $only | tr ' ' ',')]"; else list=$(python3 -c "print(list(range($n)))"); fi
+          echo "shards=$list" >> "$GITHUB_OUTPUT"
 
   crawl:
     needs: plan

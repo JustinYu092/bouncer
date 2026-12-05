@@ -86,8 +86,9 @@ async def visit(browser, url: str, timeout_ms: int) -> dict:
         # give client-side pages a moment to render, as a scraper would
         with contextlib.suppress(Exception):
             await page.wait_for_load_state("networkidle", timeout=8_000)
-        html = await page.content()
-        title = await page.title()
+        # lone surrogates (broken emoji) can't be written as UTF-8
+        html = (await page.content()).encode("utf-8", "replace").decode("utf-8")
+        title = (await page.title()).encode("utf-8", "replace").decode("utf-8")
         text, _ = visible_text(html)
         if ADULT_TEXT.search(title + " " + text[:3000]):
             rec["skipped"] = "adult"
