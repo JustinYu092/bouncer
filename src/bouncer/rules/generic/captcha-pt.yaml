@@ -1,0 +1,9 @@
+id: generic/captcha-pt
+category: captcha
+description: Portuguese slider-puzzle check ("Verifique para continuar ... Arraste para completar o quebra-cabeça", Shopee)
+confidence: 0.9
+max_length: 600
+match:
+  all:
+    - contains: "verifique para continuar"
+    - regex: "arraste para completar o quebra"

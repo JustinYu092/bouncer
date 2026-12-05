@@ -1,0 +1,12 @@
+id: generic/default-server-page
+category: empty
+description: Web server's default welcome page (nginx, Apache) instead of a site
+confidence: 0.85
+max_length: 1500
+match:
+  any:
+    - regex: "welcome to nginx![\\s\\S]{0,300}successfully installed"
+    - contains: "apache2 ubuntu default page"
+    - contains: "apache2 debian default page"
+    - regex: "<title>\\s*(apache http server )?test page"
+    - regex: "<title>\\s*it works!?\\s*</title>"

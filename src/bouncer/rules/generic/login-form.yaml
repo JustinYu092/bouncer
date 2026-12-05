@@ -1,0 +1,9 @@
+id: generic/login-form
+category: login_wall
+description: Page that is only a sign-in form (password field plus a forgot-password link)
+confidence: 0.85
+max_length: 400
+match:
+  all:
+    - regex: "password|contraseña|senha|passwort|mot de passe|κωδικ|パスワード|密码|비밀번호|\\bclave\\b"
+    - regex: "forgot|olvid|esquec|vergessen|oubli|ανάκτηση|忘れ|忘记|잊"

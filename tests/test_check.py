@@ -331,3 +331,13 @@ def test_logging_writes_metadata_only(tmp_path):
 def test_long_page_with_ordinary_cloudflare_markup_is_not_blocked(extra):
     article = "<p>" + "A long, ordinary article about city budgets and transit. " * 60 + "</p>"
     assert check(f"<html><body>{article}{extra}</body></html>").ok
+
+
+def test_unbounded_marker_stops_on_very_long_pages():
+    from bouncer.rules import UNBOUNDED_MAX
+
+    marker = '<img src="https://static.captcha-delivery.com/captcha/logo.png">'
+    short = "<html><body><p>" + "x " * 600 + "</p>" + marker + "</body></html>"
+    long = "<html><body><p>" + "word " * (UNBOUNDED_MAX // 4) + "</p>" + marker + "</body></html>"
+    assert check(short).category == "captcha"
+    assert check(long).ok

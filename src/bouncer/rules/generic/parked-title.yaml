@@ -1,0 +1,9 @@
+id: generic/parked-title
+category: parked
+description: Title says the domain itself is for sale ("example.com is for sale | Spaceship.com")
+confidence: 0.9
+max_length: 20000
+match:
+  any:
+    - regex: "<title>\\s*(www\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)*\\.[a-z]{2,}\\s+(is\\s+)?(for\\s+sale|available for purchase)\\b"
+    - regex: "<title>\\s*(buy|get)\\s+(www\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)*\\.[a-z]{2,}\\s*[|\\-–]"

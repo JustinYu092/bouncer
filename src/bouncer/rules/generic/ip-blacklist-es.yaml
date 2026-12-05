@@ -1,0 +1,9 @@
+id: generic/ip-blacklist-es
+category: blocked
+description: Spanish notice that the visitor's IP address is on a blacklist
+confidence: 0.85
+max_length: 600
+match:
+  all:
+    - regex: "direcci[oó]n ip"
+    - regex: "lista negra|bloquead"

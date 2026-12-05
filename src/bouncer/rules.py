@@ -7,7 +7,7 @@ A rule file looks like this:
     description: Cloudflare "checking your browser" interstitial
     confidence: 0.95
     max_length: 1500          # optional: only match if visible text is this short
-    unbounded: false          # optional: true skips the length cap
+    unbounded: false          # optional: true raises the cap to UNBOUNDED_MAX
     url_contains: [example.com]   # optional: only for these sites
     match:
       any:                    # at least one must match
@@ -18,7 +18,10 @@ A rule file looks like this:
 
 Matching is case-insensitive and runs on the raw response (HTML or markdown).
 Set unbounded only for a marker ordinary page text does not contain. An
-unbounded rule must not also set max_length.
+unbounded rule must not also set max_length. It still stops at UNBOUNDED_MAX
+visible characters: a long real page can carry a vendor's overlay markup at
+the end (allegro.pl served full listings plus a DataDome iframe), and a real
+challenge page is never that long.
 """
 
 from __future__ import annotations
@@ -33,6 +36,7 @@ import yaml
 from .detectors import Response
 from .verdict import CATEGORIES, Finding
 
+UNBOUNDED_MAX = 15000
 BUILTIN_DIR = Path(__file__).parent / "rules"
 
 
@@ -73,7 +77,8 @@ class Rule:
     def match(self, r: Response) -> Finding | None:
         if self.url_contains and not any(u in r.url_lower for u in self.url_contains):
             return None
-        if not self.unbounded and self.max_length is not None and r.visible_len > self.max_length:
+        cap = UNBOUNDED_MAX if self.unbounded else self.max_length
+        if cap is not None and r.visible_len > cap:
             return None
         hay = r.raw_lower
         if self.any and not any(c.test(hay) for c in self.any):
