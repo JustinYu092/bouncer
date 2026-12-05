@@ -9,4 +9,3 @@ match:
     - contains: "if you are not redirected automatically"
     - contains: "if you are not redirected within"
     - regex: "you will be redirected in \\d+ seconds"
-    - regex: "^\\s*redirecting to https?://"

@@ -1,12 +1,9 @@
 id: generic/unsupported-browser
 category: js_shell
-description: Page refuses the browser instead of showing content ("Your browser is not supported")
+description: Page refuses the browser instead of showing content (title "Your browser is deprecated")
 confidence: 0.85
 max_length: 400
+# Title only: "upgrade your browser" banners hide in the markup of many normal pages.
 match:
   any:
-    - contains: "your browser is not supported"
-    - contains: "your browser is deprecated"
-    - contains: "not optimized for your browser"
-    - contains: "upgrade your browser"
-    - contains: "unsupported browser"
+    - regex: "<title>[^<]*(upgrade your browser|browser (is )?(not supported|deprecated|unsupported)|unsupported browser)"
