@@ -2,7 +2,8 @@ id: generic/datadome
 category: captcha
 description: DataDome challenge page
 confidence: 0.95
-max_length: 600
+# Hostnames DataDome's challenge uses. Naming the vendor in an article does not.
+unbounded: true
 match:
   any:
     - contains: "captcha-delivery.com"

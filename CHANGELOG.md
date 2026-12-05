@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Unambiguous block markers match at any page length. A rule with `unbounded: true` skips `max_length` and must not set one. Cloudflare's `cf-chl` marker, a `/cdn-cgi/challenge-platform/` challenge script (the `scripts/jsd` beacon that real pages include does not match), and a title element whose whole text is `Just a moment...` or `Attention Required! | Cloudflare`, now block a challenge page after filler pushes it past the old caps. The same flag covers DataDome's `captcha-delivery.com` host, PerimeterX's `px-captcha` markup, and Akamai's `errors.edgesuite.net` block page. A long page that only mentions those vendors, or that uses "Just a moment..." in a sentence, still passes.
 - `@guard` awaits async tools and checks the value they return. `@guard` and `@guard(...)` both work, and the wrapped signature is preserved.
 - `@guard(structured=True)` checks Firecrawl-style documents and search-hit lists (opt-in; other non-string results pass through unchanged by default). `content_getter=` extracts text from a custom shape (`None` skips the check).
 - URL detection also looks past the first positional argument and at other keyword arguments.

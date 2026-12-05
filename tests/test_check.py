@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -179,6 +180,92 @@ def test_custom_rules():
     assert not v.ok and v.rule_id == "custom/maintenance"
 
 
+def test_unbounded_marker_ignores_length_and_a_cap_still_applies():
+    strong = parse_rule(
+        {
+            "id": "custom/strong",
+            "category": "blocked",
+            "unbounded": True,
+            "match": {"any": [{"contains": "cf-chl"}]},
+        }
+    )
+    assert strong.unbounded and strong.max_length is None
+    padded = "cf-chl-widget " + ("ordinary sentence about the market. " * 400)
+    assert not check(padded, rules=[strong]).ok
+    assert check("ordinary sentence about the market. " * 400, rules=[strong]).ok
+
+    capped = parse_rule(
+        {
+            "id": "custom/capped",
+            "category": "blocked",
+            "unbounded": False,
+            "max_length": 40,
+            "match": {"any": [{"contains": "cf-chl"}]},
+        }
+    )
+    assert check(padded, rules=[capped]).ok
+    assert not check("cf-chl-widget", rules=[capped]).ok
+
+
+def test_structural_markers_are_unbounded():
+    rules = {r.id: r for r in bouncer.load_rules()}
+    for rule_id in (
+        "generic/cloudflare-markers",
+        "generic/datadome",
+        "generic/perimeterx-markers",
+        "generic/akamai-edgesuite",
+    ):
+        assert rules[rule_id].unbounded
+        assert rules[rule_id].max_length is None
+    # The English phrase stays length-capped; only the widget id is unbounded.
+    assert rules["generic/perimeterx"].max_length == 600
+    assert not rules["generic/perimeterx"].unbounded
+
+
+def test_padded_cloudflare_samples_are_blocked_and_prose_is_not():
+    from bouncer.detectors import Response
+
+    root = Path(__file__).resolve().parents[1]
+    long_page = (root / "corpus/bad/cloudflare-padded.html").read_text(encoding="utf-8")
+    short_page = (root / "corpus/bad/cloudflare-cf-chl.html").read_text(encoding="utf-8")
+    prose = (root / "corpus/good/article-quotes-just-a-moment.md").read_text(encoding="utf-8")
+    turnstile = (root / "corpus/good/long-page-with-turnstile.html").read_text(encoding="utf-8")
+
+    assert Response(long_page, None, None, {}).visible_len > 8000
+    long_hit = check(long_page)
+    assert not long_hit.ok and long_hit.rule_id == "generic/cloudflare-markers"
+
+    short = Response(short_page, None, None, {})
+    assert 600 < short.visible_len < 8000
+    assert "<title" not in short_page.lower()
+    assert "cf_chl_opt" not in short_page.lower()
+    short_hit = check(short_page)
+    assert not short_hit.ok and short_hit.rule_id == "generic/cloudflare-markers"
+
+    assert "/cdn-cgi/challenge-platform/scripts/jsd/main.js" in turnstile
+    assert check(prose).ok
+    assert check(turnstile).ok
+    # A title that only mentions the phrase is not the challenge title.
+    mentioned = turnstile.replace(
+        "Why the interstitial says Just a moment...",
+        "Just a moment... please read this guide",
+        1,
+    )
+    assert "<title>Just a moment... please read this guide</title>" in mentioned
+    assert check(mentioned).ok
+
+    exact = (
+        '<html><head><title lang="en">Just a moment...</title></head><body>'
+        + ("notes from the neighbourhood guide. " * 400)
+        + "</body></html>"
+    )
+    assert Response(exact, None, None, {}).visible_len > 8000
+    assert check(exact).rule_id == "generic/cloudflare-markers"
+    # A one-character ellipsis is not the challenge title.
+    other = exact.replace("Just a moment...", "Just a moment\u2026", 1)
+    assert check(other).ok
+
+
 @pytest.mark.parametrize(
     "bad",
     [
@@ -187,6 +274,19 @@ def test_custom_rules():
         {"id": "x", "category": "blocked", "match": {"any": [{"regex": "("}]}},
         {"id": "x", "category": "blocked", "match": {"any": [{"startswith": "a"}]}},
         {"category": "blocked", "match": {"any": [{"contains": "a"}]}},
+        {
+            "id": "x",
+            "category": "blocked",
+            "unbounded": "yes",
+            "match": {"any": [{"contains": "a"}]},
+        },
+        {
+            "id": "x",
+            "category": "blocked",
+            "unbounded": True,
+            "max_length": 20,
+            "match": {"any": [{"contains": "a"}]},
+        },
     ],
 )
 def test_invalid_rules_raise(bad):
@@ -215,3 +315,19 @@ def test_logging_writes_metadata_only(tmp_path):
     assert len(rows) == 2
     assert rows[1]["category"] == "empty" and rows[1]["domain"] == "example.com"
     assert "secret" not in log.read_text()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        # Rendered Turnstile widget on an ordinary form.
+        '<form><input type="hidden" name="cf-turnstile-response"'
+        ' id="cf-chl-widget-a1b2c_response"></form>',
+        # Cloudflare bot-management beacon, h/b/ variant.
+        "<script>a.src='/cdn-cgi/challenge-platform/h/b/scripts/jsd/13c98df4ef2d/main.js'</script>",
+        "<script>a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js'</script>",
+    ],
+)
+def test_long_page_with_ordinary_cloudflare_markup_is_not_blocked(extra):
+    article = "<p>" + "A long, ordinary article about city budgets and transit. " * 60 + "</p>"
+    assert check(f"<html><body>{article}{extra}</body></html>").ok

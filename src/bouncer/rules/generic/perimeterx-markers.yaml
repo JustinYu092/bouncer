@@ -1,0 +1,10 @@
+id: generic/perimeterx-markers
+category: captcha
+description: PerimeterX / HUMAN challenge markup
+confidence: 0.97
+# The widget id is challenge markup. The English "press and hold" phrase stays
+# on the length-capped rule, because a long article can use those words.
+unbounded: true
+match:
+  any:
+    - contains: "px-captcha"

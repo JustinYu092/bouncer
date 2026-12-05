@@ -5,5 +5,4 @@ confidence: 0.95
 max_length: 600
 match:
   any:
-    - contains: "px-captcha"
     - regex: "press (&|&amp;|and) hold"

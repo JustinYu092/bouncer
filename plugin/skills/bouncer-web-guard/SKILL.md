@@ -32,7 +32,7 @@ Don't wrap content the agent didn't fetch from the web (user messages, local fil
 2. False positive (a real page withheld): open the rule named by `rule_id` in `src/bouncer/rules/`. Usually the fix is a lower `max_length` or a more specific marker. Don't delete a rule without checking what else it catches.
 3. Miss (junk passed): write a rule.
    - Prefer markers only a block page contains (vendor markup such as `cf-browser-verification`, a specific page title) over generic phrases ("access denied").
-   - Give generic phrases a tight `max_length`, because a long article can mention the same words. Vendor-only markers can have a looser one.
+   - Give generic phrases a tight `max_length`, because a long article can mention the same words. For vendor-only markup or an exact challenge title, set `unbounded: true` and omit `max_length`.
    - Put generic patterns in `rules/generic/` and one-site patterns in `rules/sites/` with `url_contains`.
    - Categories: http_error, rate_limited, blocked, captcha, login_wall, paywall, consent, js_shell, not_found, empty.
 4. Add a trimmed sample to `corpus/bad/` (or `corpus/good/` for a false positive) and its label to `corpus/labels.yaml`. Keep only what the decision needs; strip names, emails and long copyrighted text. Where possible, also add a good page that almost matches the new rule.

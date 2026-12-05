@@ -2,9 +2,10 @@ id: generic/cloudflare-markers
 category: blocked
 description: Cloudflare challenge or CAPTCHA page (Cloudflare-only markup)
 confidence: 0.97
-# These markers only exist on Cloudflare's own interstitials, never in an
-# ordinary page, so they get a looser length limit than generic phrases.
-max_length: 8000
+# These strings are Cloudflare's own challenge markup, or a title element whose
+# entire text is a challenge title. Ordinary prose does not contain them, so
+# padding the page must not hide the match.
+unbounded: true
 match:
   any:
     - contains: "cf-browser-verification"
@@ -13,5 +14,9 @@ match:
     - contains: "cf_chl_opt"
     - contains: "cf-captcha-container"
     - contains: "cf_captcha_kind"
-    - regex: "<title>\\s*just a moment\\.\\.\\.\\s*</title>"
-    - regex: "<title>\\s*attention required! \\| cloudflare\\s*</title>"
+    # The interstitial's orchestrate script. Ordinary Cloudflare sites load other
+    # challenge-platform paths (the jsd bot-management beacon, often under h/b/),
+    # and rendered Turnstile forms carry cf-chl-widget ids, so neither is used here.
+    - regex: "/cdn-cgi/challenge-platform/(h/[a-z]/)?orchestrate/"
+    - regex: "<title\\b[^>]*>\\s*just a moment\\.\\.\\.\\s*</title>"
+    - regex: "<title\\b[^>]*>\\s*attention required! \\| cloudflare\\s*</title>"

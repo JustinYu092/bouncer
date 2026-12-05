@@ -1,0 +1,10 @@
+id: generic/akamai-edgesuite
+category: blocked
+description: Akamai edgesuite block page
+confidence: 0.97
+# The block-page host, not a general Akamai CDN name. The "access denied"
+# wording stays on the length-capped rule.
+unbounded: true
+match:
+  any:
+    - contains: "errors.edgesuite.net"

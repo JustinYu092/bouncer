@@ -14,7 +14,7 @@ Open an issue with the template:
 1. Save a sample of the junk page to `corpus/bad/<name>.html` (or `.md`/`.txt`). Keep only what's needed; strip names, emails and long copyrighted text.
 2. Add it to `corpus/labels.yaml` with the category you expect.
 3. Add a rule file under `src/bouncer/rules/generic/` (common to many sites) or `src/bouncer/rules/sites/` (one site, with `url_contains`).
-4. Set `max_length` as low as the sample allows.
+4. Set `max_length` as low as the sample allows. For vendor markup or an exact challenge title that ordinary pages do not contain, set `unbounded: true` and leave `max_length` out, so a padded page still matches.
 5. Run:
 
 ```bash

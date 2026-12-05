@@ -19,6 +19,11 @@ bad/akamai-denied.html:
   expect: blocked
   status: 200
   url: https://www.retailer.example/p/1
+bad/akamai-padded.html:
+  expect: blocked
+  note: 'edgesuite block page plus about 1.2k of filler, past the phrase cap'
+  status: 200
+  url: https://www.retailer.example/p/2
 bad/amazon-robot.html:
   expect: captcha
   status: 200
@@ -27,6 +32,11 @@ bad/cloudflare-blocked.html:
   expect: blocked
   status: 200
   url: https://news.example.org/a
+bad/cloudflare-cf-chl.html:
+  expect: blocked
+  note: 'cf-chl and challenge-platform with about 1.2k of filler and no older marker'
+  status: 200
+  url: https://shop.example.com/item/43
 bad/cloudflare-challenge.html:
   expect: blocked
   status: 200
@@ -35,6 +45,11 @@ bad/cloudflare-markdown.md:
   expect: blocked
   status: 200
   url: https://docs.example.dev/guide
+bad/cloudflare-padded.html:
+  expect: blocked
+  note: 'exact Just a moment... title plus filler past the old 8000-character cap'
+  status: 200
+  url: https://shop.example.com/item/44
 bad/consent-generic.md:
   expect: consent
   status: 200
@@ -47,6 +62,11 @@ bad/datadome.html:
   expect: captcha
   status: 200
   url: https://www.marketplace.example/s?q=lamp
+bad/datadome-padded.html:
+  expect: captcha
+  note: 'DataDome host plus about 1.2k of visible filler'
+  status: 200
+  url: https://www.marketplace.example/s?q=chair
 bad/denied-access.txt:
   expect: blocked
   status: 200
@@ -79,6 +99,11 @@ bad/paywall.md:
   expect: paywall
   status: 200
   url: https://paper.example.com/2026/11/markets
+bad/perimeterx-padded.html:
+  expect: captcha
+  note: 'px-captcha markup plus about 1.2k of filler, past the phrase cap'
+  status: 200
+  url: https://tickets.example.com/event/10
 bad/perimeterx.md:
   expect: captcha
   status: 200
@@ -142,6 +167,11 @@ good/article-db.md:
   expect: ok
   status: 200
   url: https://blog.example.com/indexes
+good/article-quotes-just-a-moment.md:
+  expect: ok
+  note: 'long article that quotes Just a moment... and names Cloudflare in prose'
+  status: 200
+  url: https://security.example.com/reading-a-challenge-title
 good/article-quotes-block-page.md:
   expect: ok
   status: 200
@@ -158,6 +188,11 @@ good/docs-with-login-nav.md:
   expect: ok
   status: 200
   url: https://docs.example.dev/api/auth
+good/long-page-with-turnstile.html:
+  expect: ok
+  note: 'long civic page; title mentions the phrase, Turnstile widget, and the Cloudflare jsd beacon'
+  status: 200
+  url: https://city.example.gov/guides/winter
 good/motion-denied.txt:
   expect: ok
   status: 200
