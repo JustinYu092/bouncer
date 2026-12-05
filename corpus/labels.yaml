@@ -460,3 +460,84 @@ good/real-login-modal-long-page.md:
   status: 200
   url: https://www.futbin.com/
   note: trimmed from a real Firecrawl run
+
+# From a 140-site Firecrawl run (CrUX ranks 10k-1M, Dec 2026), trimmed.
+bad/real-panel-default-zh.md:
+  expect: empty
+  status: 200
+  url: https://newsite.example/
+  final_url: https://martzoone.com/
+  note: trimmed from a real Firecrawl run
+bad/real-unexpected-error.md:
+  expect: http_error
+  status: 200
+  url: https://applicant-kd.liquid-ekyc.com/
+  final_url: https://applicant-kd.liquid-ekyc.com/application/error/-1
+  note: trimmed from a real Firecrawl run
+bad/real-login-form-pt.md:
+  expect: login_wall
+  status: 200
+  url: https://dashboard.bz/
+  final_url: https://dashboard.bz/login.php
+  note: trimmed from a real Firecrawl run
+bad/real-login-form-es-redirect.md:
+  expect: login_wall
+  status: 200
+  url: https://colmena.inveb.cl/
+  final_url: https://colmena.inveb.cl/iniciar-sesion
+  note: trimmed from a real Firecrawl run
+bad/real-hugedomains-for-sale.md:
+  expect: parked
+  status: 200
+  url: https://forsale.example/
+  final_url: https://www.hugedomains.com/domain_profile.cfm
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-gov.md:
+  expect: login_wall
+  status: 200
+  url: https://eid.gov.mt/
+  final_url: https://eid.gov.mt/auth/Account/Login
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-news.md:
+  expect: login_wall
+  status: 200
+  url: https://direct.argusmedia.com/
+  final_url: https://myaccount.argusmedia.com/login
+  note: trimmed from a real Firecrawl run
+bad/real-status-406.md:
+  expect: http_error
+  status: 406
+  url: https://www.saferpay.com/
+  final_url: https://worldline.com/en-ch/home/main-navigation/solutions/merchants/solutions-and-services/e-commerce/saferpay-payment-solution.html
+  note: trimmed from a real Firecrawl run
+good/real-university-sv.md:
+  expect: ok
+  status: 200
+  url: https://www.uu.se/
+  note: trimmed from a real Firecrawl run
+good/real-sports-results.md:
+  expect: ok
+  status: 200
+  url: https://www.tfrrs.org/
+  note: trimmed from a real Firecrawl run
+good/real-medical-fr.md:
+  expect: ok
+  status: 200
+  url: https://www.sosmedecins.com/
+  note: trimmed from a real Firecrawl run
+good/real-shop-en.md:
+  expect: ok
+  status: 200
+  url: https://www.thehouseofmarley.com/
+  final_url: https://thehouseofmarley.com/
+  note: trimmed from a real Firecrawl run
+good/real-clinic-he.md:
+  expect: ok
+  status: 200
+  url: https://www.terem.com/
+  note: trimmed from a real Firecrawl run
+good/real-account-error-modal-long.md:
+  expect: ok
+  status: 200
+  url: https://www.elektramat.nl/
+  note: trimmed from a real Firecrawl run
