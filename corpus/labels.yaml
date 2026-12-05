@@ -351,3 +351,112 @@ good/real-zoom-domain-move.md:
   url: https://zoom.us/
   final_url: https://www.zoom.com/
   note: trimmed from a real Firecrawl run
+
+# From Firecrawl batch 2 (500 more CrUX sites, Dec 2026), trimmed.
+bad/real-shopee-captcha-pt.md:
+  expect: captcha
+  status: 200
+  url: https://shopee.com.br/
+  final_url: https://shopee.com.br/verify/captcha
+  note: trimmed from a real Firecrawl run
+bad/real-ip-blacklist-es.md:
+  expect: blocked
+  status: 200
+  url: https://siri.rnp.go.cr/
+  note: trimmed from a real Firecrawl run
+bad/real-nginx-default.md:
+  expect: empty
+  status: 200
+  url: https://default.example/
+  final_url: https://www.khanefootball.com/
+  note: trimmed from a real Firecrawl run
+bad/real-domain-for-sale-title.md:
+  expect: parked
+  status: 200
+  url: https://www.berry.im/
+  note: trimmed from a real Firecrawl run
+bad/real-login-form.md:
+  expect: login_wall
+  status: 200
+  url: https://app.plooto.com/
+  note: trimmed from a real Firecrawl run
+bad/real-login-form-es.md:
+  expect: login_wall
+  status: 200
+  url: https://campusvirtual.udalba.cl/
+  final_url: https://campusvirtual.udalba.cl/loginalt
+  note: trimmed from a real Firecrawl run
+bad/real-geo-block.md:
+  expect: blocked
+  status: 203
+  url: https://bets.example/
+  final_url: https://bets.example/en/block
+  note: trimmed from a real Firecrawl run
+bad/real-closed-copyright-redirect.md:
+  expect: gone
+  status: 200
+  url: https://manga.example/
+  final_url: https://coda-cj.jp/closed.html
+  note: trimmed from a real Firecrawl run
+good/real-datadome-overlay-long-page.md:
+  expect: ok
+  status: 200
+  url: https://allegro.pl/
+  note: full listings page with a DataDome overlay at the end (links shortened); real content, so it passes
+bad/real-status-439.md:
+  expect: http_error
+  status: 439
+  url: https://www.avito.ru/
+  note: trimmed from a real Firecrawl run
+bad/real-soft-404-short.md:
+  expect: not_found
+  status: 200
+  url: https://smartpay.easebuzz.in/
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-oauth.md:
+  expect: login_wall
+  status: 200
+  url: https://intranet.example.com/
+  final_url: https://login.microsoftonline.com/common/oauth2/authorize
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-dk.md:
+  expect: login_wall
+  status: 200
+  url: https://kluboffice2.dbu.dk/
+  final_url: https://kluboffice2.dbu.dk/Login.aspx
+  note: trimmed from a real Firecrawl run
+good/real-gov-uk.md:
+  expect: ok
+  status: 200
+  url: https://www.gov.uk/
+  note: trimmed from a real Firecrawl run
+good/real-rightmove.md:
+  expect: ok
+  status: 200
+  url: https://www.rightmove.co.uk/
+  note: trimmed from a real Firecrawl run
+good/real-yahoo-oops-banner.md:
+  expect: ok
+  status: 200
+  url: https://finance.yahoo.com/
+  note: trimmed from a real Firecrawl run
+good/real-account-blocked-banner.md:
+  expect: ok
+  status: 200
+  url: https://www.classicautomation.com/
+  note: trimmed from a real Firecrawl run
+good/real-partner-redirect-notice.md:
+  expect: ok
+  status: 200
+  url: https://lk.bookmyshow.com/
+  note: trimmed from a real Firecrawl run
+good/real-store-redirect-prompt.md:
+  expect: ok
+  status: 200
+  url: https://www.firetoys.co.uk/
+  note: trimmed from a real Firecrawl run
+good/real-login-modal-long-page.md:
+  expect: ok
+  status: 200
+  url: https://www.futbin.com/
+  note: trimmed from a real Firecrawl run
