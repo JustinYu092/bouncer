@@ -29,3 +29,6 @@ secrets.txt
 firecrawl_key*
 runs/
 *.cmd
+
+# headless crawl output (benchmarks/crawl.py)
+crawl/
