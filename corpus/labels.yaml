@@ -235,3 +235,119 @@ good/tour-booked.txt:
   expect: ok
   status: 200
   url: https://tours.example.com/bookings/940
+
+# From the full Firecrawl run on 510 CrUX sites (Dec 2026), trimmed.
+bad/real-access-denied-title.md:
+  expect: blocked
+  status: 200
+  url: https://cashier.example/
+  final_url: https://cashier.example/en/access-denied
+  note: trimmed from a real Firecrawl run
+bad/real-byteplus-security-check.md:
+  expect: captcha
+  status: 200
+  url: https://www.openrice.com/
+  final_url: https://www.openrice.com/en/hongkong
+  note: trimmed from a real Firecrawl run
+bad/real-domain-seized.md:
+  expect: gone
+  status: 200
+  url: http://www.hesgoal.com/
+  note: trimmed from a real Firecrawl run
+bad/real-google-error-401.md:
+  expect: http_error
+  status: 200
+  url: https://www.youtube.com/
+  note: trimmed from a real Firecrawl run
+bad/real-index-of.md:
+  expect: empty
+  status: 200
+  url: https://listing.example/
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-canvas.md:
+  expect: login_wall
+  status: 200
+  url: https://school.instructure.com/
+  final_url: https://school.instructure.com/login/canvas
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-google.md:
+  expect: login_wall
+  status: 200
+  url: https://docs.google.com/
+  final_url: https://accounts.google.com/v3/signin/identifier
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-microsoft.md:
+  expect: login_wall
+  status: 200
+  url: https://lms.example.ca/
+  final_url: https://login.microsoftonline.com/common/saml2
+  note: trimmed from a real Firecrawl run
+bad/real-login-redirect-smartsheet.md:
+  expect: login_wall
+  status: 200
+  url: https://app.smartsheet.com/
+  final_url: https://app.smartsheet.com/login
+  note: trimmed from a real Firecrawl run
+bad/real-mercadolibre-captcha-es.md:
+  expect: captcha
+  status: 200
+  url: https://articulo.mercadolibre.com.mx/
+  final_url: https://www.mercadolibre.com.mx/captcha/wall/web-risk-verification
+  note: trimmed from a real Firecrawl run
+bad/real-namecheap-parked.md:
+  expect: parked
+  status: 200
+  url: https://parked.example/
+  note: trimmed from a real Firecrawl run
+bad/real-quora-something-wrong.md:
+  expect: http_error
+  status: 200
+  url: https://www.quora.com/
+  note: trimmed from a real Firecrawl run
+bad/real-redirect-stub.md:
+  expect: redirected
+  status: 200
+  url: https://www.shonenjump.com/
+  final_url: https://www.shonenjump.com/viz/
+  note: trimmed from a real Firecrawl run
+bad/real-shieldsquare-captcha.md:
+  expect: captcha
+  status: 200
+  url: https://www1.uimn.org/
+  final_url: http://validate.perfdrive.com/0000/
+  note: trimmed from a real Firecrawl run
+bad/real-title-only.md:
+  expect: empty
+  status: 200
+  url: https://stream.directv.com/
+  final_url: https://stream.directv.com/watchnow
+  note: trimmed from a real Firecrawl run
+good/real-bbc-domain-move.md:
+  expect: ok
+  status: 200
+  url: https://www.bbc.co.uk/
+  final_url: https://www.bbc.com/
+  note: trimmed from a real Firecrawl run
+good/real-google-ca.md:
+  expect: ok
+  status: 200
+  url: https://www.google.ca/
+  final_url: https://www.google.com/
+  note: trimmed from a real Firecrawl run
+good/real-sso-query-news.md:
+  expect: ok
+  status: 200
+  url: https://investor.dn.no/
+  final_url: https://www.dn.no/investor/
+  note: trimmed from a real Firecrawl run
+good/real-tickets-pt.md:
+  expect: ok
+  status: 200
+  url: https://www.sampaingressos.com.br/
+  note: trimmed from a real Firecrawl run
+good/real-zoom-domain-move.md:
+  expect: ok
+  status: 200
+  url: https://zoom.us/
+  final_url: https://www.zoom.com/
+  note: trimmed from a real Firecrawl run
