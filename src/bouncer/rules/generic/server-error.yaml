@@ -7,3 +7,4 @@ match:
   any:
     - contains: "something went wrong. wait a moment and try again"
     - contains: "algo ha fallado. espera un momento y vuelve a intentarlo"
+    - contains: "an unexpected error occurred. please refresh the page"

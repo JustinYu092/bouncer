@@ -10,3 +10,6 @@ match:
     - contains: "apache2 debian default page"
     - regex: "<title>\\s*(apache http server )?test page"
     - regex: "<title>\\s*it works!?\\s*</title>"
+    # Chinese hosting panels (BT/aaPanel): "Congratulations, the site was created"
+    - contains: "站点创建成功"
+    - contains: "这是默认index.html"

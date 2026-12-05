@@ -10,7 +10,9 @@ from . import Response
 
 # Whole path words only: /login, /Account/Login, /v3/signin, /logon/LogonPoint, /login-wall,
 # but not /designing or /blogging. Case matters so camelCase (LogonPoint) still splits.
-_LOGIN_PATH = re.compile(r"(?<![a-z])(?i:log-?in|log-?on|sign-?in|sign_in)(?![a-z])")
+_LOGIN_PATH = re.compile(
+    r"(?<![a-z])(?i:log-?in|log-?on|sign-?in|sign_in|iniciar[-_]sesi[oó]n|anmelden|connexion)(?![a-z])"
+)
 _LOGIN_HOSTS = ("login.microsoftonline.com", "login.live.com")
 # Sign-in screens are short; a long page that merely went through a login URL is real content.
 MAX_LEN = 2000
