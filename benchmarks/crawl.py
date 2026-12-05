@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import bouncer  # noqa: E402
 from bouncer.text import visible_text  # noqa: E402
 
-MAX_HTML = 400_000
+MAX_HTML = 1_500_000
 HINTS = re.compile(
     r"error|denied|blocked|forbidden|captcha|robot|human|verify|security check|sign in|log ?in|"
     r"password|unavailable|not available|maintenance|expired|for sale|parked|suspended|seized|"
@@ -100,6 +100,7 @@ async def visit(browser, url: str, timeout_ms: int) -> dict:
             headers=headers,
             title=title,
             html=html[:MAX_HTML],
+            truncated=len(html) > MAX_HTML,
         )
         v = bouncer.check(
             html,
@@ -162,6 +163,8 @@ def summary(args) -> int:
             rows.extend(json.loads(line) for line in fh)
     fetched = [r for r in rows if "html" in r]
     for r in fetched:  # re-check with the rules as they are now, not as they were at crawl time
+        if r.get("truncated") or len(r["html"]) >= 400_000:
+            continue  # stored HTML is cut short; the crawl-time verdict saw the whole page
         v = bouncer.check(
             r["html"],
             url=r["url"],
