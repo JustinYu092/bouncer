@@ -12,4 +12,6 @@ match:
     - contains: "parkingcrew"
     - contains: "sedoparking"
     - contains: "domain parking"
+    - contains: "is registered at namecheap"
+    - contains: "want a domain name like this?"
     - regex: "^\\s*(<title>[^<]*</title>\\s*)?\\S+\\.[a-z]{2,}\\s+related searches"

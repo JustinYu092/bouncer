@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from typing import ClassVar
 
 _TAG_RE = re.compile(r"<\s*(html|body|div|head|script|meta|p|span)\b", re.I)
+_TITLE_RE = re.compile(r"<title>[^<]*</title>", re.I)
 _MD_NOISE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)|[#*_>`|-]{1,}")
 
 
@@ -82,7 +83,9 @@ def visible_text(raw: str) -> tuple[str, int]:
         text = " ".join(p.parts)
         scripts = p.scripts
     else:
-        # markdown: keep link text, drop link targets, images and formatting marks
-        text = _MD_NOISE_RE.sub(lambda m: m.group(1) or " ", raw)
+        # markdown: keep link text, drop link targets, images and formatting marks.
+        # A <title> an adapter put back is metadata, not page text, so it does
+        # not count toward length (a title-only page is still empty).
+        text = _MD_NOISE_RE.sub(lambda m: m.group(1) or " ", _TITLE_RE.sub(" ", raw))
         scripts = 0
     return re.sub(r"\s+", " ", text).strip(), scripts

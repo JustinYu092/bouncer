@@ -1,0 +1,9 @@
+id: generic/captcha-es
+category: captcha
+description: Spanish-language reCAPTCHA security-review wall (Mercado Libre and others)
+confidence: 0.9
+max_length: 600
+match:
+  all:
+    - contains: "revisión de seguridad"
+    - contains: "recaptcha"

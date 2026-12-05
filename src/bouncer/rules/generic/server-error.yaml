@@ -1,0 +1,9 @@
+id: generic/server-error
+category: http_error
+description: Error page served with a 200 status ("Something went wrong. Wait a moment and try again")
+confidence: 0.85
+max_length: 800
+match:
+  any:
+    - contains: "something went wrong. wait a moment and try again"
+    - contains: "algo ha fallado. espera un momento y vuelve a intentarlo"

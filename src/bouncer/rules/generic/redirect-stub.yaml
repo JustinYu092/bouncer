@@ -1,0 +1,10 @@
+id: generic/redirect-stub
+category: redirected
+description: Interstitial that only points somewhere else ("If you are not automatically redirected")
+confidence: 0.85
+max_length: 300
+match:
+  any:
+    - contains: "if you are not automatically redirected"
+    - contains: "if you are not redirected automatically"
+    - contains: "if you are not redirected within"

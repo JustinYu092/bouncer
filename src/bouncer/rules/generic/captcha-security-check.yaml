@@ -1,0 +1,9 @@
+id: generic/captcha-security-check
+category: captcha
+description: Bot-check interstitial ("Security check in progress ... Verify to continue", BytePlus)
+confidence: 0.9
+max_length: 600
+match:
+  all:
+    - contains: "security check in progress"
+    - contains: "verify to continue"

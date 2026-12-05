@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Landing on a sign-in page after a redirect (`/login`, `/Account/Login`, `/v3/signin`, `login.microsoftonline.com`, ...) is `login_wall` when the page is short. Asking for a login page directly still passes.
+- A page title an adapter puts back no longer counts as page text, so a Firecrawl result with a title and no content is `empty`.
+- New rules from a 510-site Firecrawl run: BytePlus and Spanish reCAPTCHA security checks, ShieldSquare CAPTCHA, law-enforcement domain seizures, Namecheap parked pages, bare "Index of /" listings, Google "That's an error." pages, "Something went wrong. Wait a moment and try again", and "If you are not automatically redirected" stubs.
+- 20 new real samples in the corpus.
 - Unambiguous block markers match at any page length. A rule with `unbounded: true` skips `max_length` and must not set one. Cloudflare's challenge `orchestrate` script under `/cdn-cgi/challenge-platform/` (the `scripts/jsd` beacon and rendered Turnstile widgets on ordinary pages do not match), and a title element whose whole text is `Just a moment...` or `Attention Required! | Cloudflare`, now block a challenge page after filler pushes it past the old caps. The same flag covers DataDome's `captcha-delivery.com` host, PerimeterX's `px-captcha` markup, and Akamai's `errors.edgesuite.net` block page. A long page that only mentions those vendors, or that uses "Just a moment..." in a sentence, still passes.
 - httpx and requests adapters: `bouncer.adapters.httpx.check_response` and `bouncer.adapters.requests.check_response`. One call passes the status code, response headers, the URL you asked for and the final URL after redirects into `check()`. Sync and async httpx share one response type. Both clients are optional extras; pass the response object you already have.
 - `@guard` awaits async tools and checks the value they return. `@guard` and `@guard(...)` both work, and the wrapped signature is preserved.

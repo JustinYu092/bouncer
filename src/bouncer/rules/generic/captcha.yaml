@@ -14,3 +14,5 @@ match:
     - contains: "h-captcha"
     - contains: "cf-turnstile"
     - contains: "please solve the captcha"
+    - contains: "please solve this captcha"
+    - contains: "shieldsquare captcha"

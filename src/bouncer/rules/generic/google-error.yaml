@@ -1,0 +1,9 @@
+id: generic/google-error
+category: http_error
+description: Google-style error page ("That's an error. ... That's all we know.")
+confidence: 0.85
+max_length: 1200
+match:
+  all:
+    - regex: "that['’]s an error\\."
+    - regex: "that['’]s all we know\\."

@@ -6,7 +6,7 @@ import functools
 from collections.abc import Mapping, Sequence
 
 from . import log as _log
-from .detectors import Response, emptiness, redirect, shell, status
+from .detectors import Response, emptiness, login, redirect, shell, status
 from .rules import Rule, load_rules
 from .rules import detect as detect_rules
 from .verdict import Finding, Verdict
@@ -60,6 +60,7 @@ def check(
         findings.append(hit)
     findings.extend(detect_rules(r, _default_rules() if rules is None else rules))
     for det in (
+        lambda: login.detect(r),
         lambda: redirect.detect(r),
         lambda: shell.detect(r),
         lambda: emptiness.detect(r, min_length),
