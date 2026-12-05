@@ -1,8 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+- Chinese hosting-panel default pages ("站点创建成功") count as `empty`; "An unexpected error occurred. Please refresh the page" counts as `http_error`.
+- Login redirects also recognise `iniciar-sesion`, `anmelden` and `connexion` paths.
+- 14 more real samples from a 140-site run.
+
 ## [0.2.3] - 2026-12-05
 
 - 20 new labeled samples in the corpus, with the rules they needed.
+- Unbounded vendor markers stop at 15,000 visible characters (`UNBOUNDED_MAX`). allegro.pl served a full listings page with a DataDome overlay at the end and was blocked as `captcha`; it now passes.
+- New rules from a second 500-site Firecrawl run: short sign-in-only pages (password field plus forgot-password link, several languages), "example.com is for sale" titles, nginx/Apache default pages, Shopee's Portuguese puzzle check, and Spanish IP-blacklist notices.
 
 ## [0.2.2] - 2026-12-05
 

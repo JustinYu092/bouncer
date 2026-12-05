@@ -66,7 +66,8 @@ def release_changelog(v: str, new_samples: str, today: str | None = None) -> Non
     """Turn the [Unreleased] section into this version's section.
 
     The auto-release line about new samples goes first; the items people wrote
-    under [Unreleased] follow. Without an [Unreleased] section a new one is added.
+    under [Unreleased] follow. An empty [Unreleased] heading stays on top so the
+    next change has somewhere to go.
     """
     import datetime
 
@@ -76,12 +77,12 @@ def release_changelog(v: str, new_samples: str, today: str | None = None) -> Non
     m = re.search(r"^## \[Unreleased\]\n+(.*?)(?=^## |\Z)", text, re.S | re.M)
     if m:
         items = m.group(1).strip()
-        section = head + (items + "\n" if items else "") + "\n"
+        section = "## [Unreleased]\n\n" + head + (items + "\n" if items else "") + "\n"
         text = text[: m.start()] + section + text[m.end() :]
     else:
         first = text.find("\n## ")
         cut = first + 1 if first != -1 else len(text)
-        text = text[:cut].rstrip("\n") + "\n\n" + head + "\n" + text[cut:]
+        text = text[:cut].rstrip("\n") + "\n\n## [Unreleased]\n\n" + head + "\n" + text[cut:]
     CHANGELOG.write_text(text)
 
 
