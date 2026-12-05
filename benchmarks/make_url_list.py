@@ -42,7 +42,7 @@ TIERS = [1000, 10000, 100000]  # sample from rank <= 1k, 1k-10k, 10k-100k
 ADULT = re.compile(
     r"porn|xxx|xnxx|xvideo|xhamster|sex|hentai|nsfw|onlyfans|fap|nude|erotic|escort|"
     r"camgirl|chaturbate|stripchat|bongacams|livejasmin|spankbang|redtube|youporn|brazzers|"
-    r"milf|boobs|adult|18\+|jav|rule34|e-hentai|nhentai|pussy|tits|fuck|slut|cumshot|blowjob|anal|bdsm|fetish|lesbian|gay(?!ming)|18comic|doujin|manhwa18|doublelist|hookup|avtub|toon\d|girlsthread|lover\.pp|rainbow-ch|imgsrc|leakzone|bokep|jilbab|hentai|ecchi",
+    r"milf|boobs|adult|18\+|jav|rule34|e-hentai|nhentai|pussy|tits|fuck|slut|cumshot|blowjob|anal|bdsm|fetish|lesbian|gay(?!ming)|18comic|doujin|manhwa18|doublelist|hookup|avtub|toon\d|girlsthread|lover\.pp|rainbow-ch|imgsrc|leakzone|eroxx|bokep|jilbab|hentai|ecchi",
     re.I,
 )
 ACCOUNT_SUBDOMAIN = re.compile(
