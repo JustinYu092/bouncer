@@ -1,0 +1,13 @@
+id: generic/short-error
+category: http_error
+description: Short page that only reports an error or an expired session
+confidence: 0.8
+max_length: 300
+match:
+  any:
+    - regex: "\\bsomething went wrong\\b"
+    - regex: "\\ban (unexpected )?error (has )?occurred\\b"
+    - contains: "error(s) occurred"
+    - regex: "we can['’]t complete your request"
+    - regex: "\\b(your )?(session|logon)( information)? has expired\\b"
+    - contains: "attempting to reconnect to the server"

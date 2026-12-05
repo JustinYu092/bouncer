@@ -6,3 +6,5 @@ max_length: 1500
 match:
   any:
     - regex: "<title>\\s*index of /"
+    # IIS listing: title "host - /" and "<dir>" entries
+    - regex: "<title>[^<]*\\s-\\s/\\s*</title>[\\s\\S]*&lt;dir&gt;"

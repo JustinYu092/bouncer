@@ -1,0 +1,13 @@
+id: generic/maintenance
+category: http_error
+description: Site is down for maintenance
+confidence: 0.85
+max_length: 600
+match:
+  any:
+    - regex: "<title>[^<]*(under|down for) maintenance"
+    - contains: "we'll be back shortly"
+    - contains: "we’ll be back shortly"
+    - contains: "down for maintenance"
+    - contains: "undergoing scheduled maintenance"
+    - contains: "currently undergoing maintenance"

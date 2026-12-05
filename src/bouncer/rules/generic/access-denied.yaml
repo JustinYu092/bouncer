@@ -20,3 +20,6 @@ match:
     - regex: "you\\s+have\\s+been\\s+blocked"
     - contains: "pardon our interruption"
     - regex: "requested\\s+url\\s+(has\\s+been|was)\\s+rejected"
+    - regex: "403\\s*[-–:]\\s*forbidden"
+    - contains: "vpn detected"
+    - contains: "you cannot visit our store from your current location"

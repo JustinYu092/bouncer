@@ -1,0 +1,11 @@
+id: generic/coming-soon
+category: empty
+description: Placeholder for a site that isn't built yet ("Coming soon", "Under construction")
+confidence: 0.85
+max_length: 400
+match:
+  any:
+    - contains: "future home of something quite cool"
+    - contains: "this site is still under construction"
+    - contains: "site is under construction"
+    - regex: "<title>\\s*(coming soon|under construction)\\s*</title>"

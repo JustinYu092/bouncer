@@ -16,3 +16,5 @@ match:
     - contains: "please solve the captcha"
     - contains: "please solve this captcha"
     - contains: "shieldsquare captcha"
+    - contains: "we couldn't verify your browser"
+    - contains: "we couldn’t verify your browser"

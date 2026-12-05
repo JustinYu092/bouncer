@@ -1,0 +1,12 @@
+id: generic/unsupported-browser
+category: js_shell
+description: Page refuses the browser instead of showing content ("Your browser is not supported")
+confidence: 0.85
+max_length: 400
+match:
+  any:
+    - contains: "your browser is not supported"
+    - contains: "your browser is deprecated"
+    - contains: "not optimized for your browser"
+    - contains: "upgrade your browser"
+    - contains: "unsupported browser"
