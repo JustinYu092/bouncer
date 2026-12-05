@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-05
+
+- 36 new labeled samples in the corpus, with the rules they needed.
 - `benchmarks/crawl.py` and the "Collect pages" workflow: visit a URL list with headless Chromium in GitHub Actions (no API key, robots.txt honoured, adult pages dropped) and check every page. "Review collected pages" re-checks a past crawl with the current rules.
 - `make_url_list.py` samples CrUX lists per country (`--country us ca`) from zakird/crux-top-lists.
 - New rules from a 10,000-site US/Canada crawl: Incapsula/F5 "403 - Forbidden" variants, VPN and Shopify geo blocks, "We couldn't verify your browser", coming-soon and under-construction placeholders, IIS directory listings, WebLogic default pages, maintenance pages, short error and expired-session pages, redirect countdowns, and browser-deprecated titles.

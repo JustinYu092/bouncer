@@ -1,6 +1,6 @@
 {
   "name": "bouncer",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Keep junk web responses (Cloudflare challenges, CAPTCHAs, login walls, empty pages) out of your AI agent's context with the Bouncer library.",
   "author": {
     "name": "Justin Yu"

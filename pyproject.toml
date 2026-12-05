@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bouncer-ai"   # check PyPI before publishing; import name stays `bouncer`
-version = "0.2.3"
+version = "0.2.4"
 description = "Stop junk web responses (blocks, CAPTCHAs, login walls, empty pages) before they reach your LLM."
 readme = "README.md"
 license = "MIT"

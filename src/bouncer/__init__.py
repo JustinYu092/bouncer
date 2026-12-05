@@ -18,4 +18,4 @@ __all__ = [
     "load_rules",
     "parse_rule",
 ]
-__version__ = "0.2.3"
+__version__ = "0.2.4"
