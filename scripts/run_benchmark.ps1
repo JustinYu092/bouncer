@@ -2,6 +2,7 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\run_benchmark.ps1 -Limit 20
 #   powershell -ExecutionPolicy Bypass -File scripts\run_benchmark.ps1
+#   powershell -ExecutionPolicy Bypass -File scripts\run_benchmark.ps1 -Urls benchmarks\urls\crux-batch2.txt
 #
 # Sets up a virtual environment the first time, reads your Firecrawl API key from
 # the clipboard (never printed or saved), scrapes the sampled URLs and writes the
@@ -45,7 +46,9 @@ $runArgs = @("benchmarks\run_urls.py", $Urls)
 if ($Limit -gt 0) { $runArgs += @("--limit", $Limit) }
 else {
     # Full runs take about an hour on the free plan; rerunning picks up where it stopped.
-    $runArgs += @("--out", "runs\full", "--resume")
+    $name = [IO.Path]::GetFileNameWithoutExtension($Urls)
+    $outDir = if ($name -eq "crux-sample") { "runs\full" } else { "runs\$name" }
+    $runArgs += @("--out", $outDir, "--resume")
 }
 $env:PYTHONIOENCODING = "utf-8"
 & $venvPy @runArgs
