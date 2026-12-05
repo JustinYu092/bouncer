@@ -167,6 +167,25 @@ v = check_document(firecrawl.scrape(url, formats=["markdown"]))
 
 from bouncer.adapters.tavily import filter_results
 kept, dropped = filter_results(tavily.search(q, include_raw_content=True))
+
+import httpx
+from bouncer.adapters.httpx import check_response
+
+# Sync and async clients return the same Response type.
+# follow_redirects=True so the check sees the page you landed on.
+with httpx.Client(follow_redirects=True) as client:
+    v = check_response(client.get(url))
+
+import requests
+from bouncer.adapters.requests import check_response
+
+v = check_response(requests.get(url))
+```
+
+`check_response` reads the status code, response headers, the URL you asked for and the final URL after redirects, and passes them to `check()`. httpx and requests are optional extras. The adapters take the response object you already have. From git:
+
+```bash
+pip install "bouncer-ai[httpx,requests] @ git+https://github.com/JustinYu092/bouncer"
 ```
 
 ## Cost reporting

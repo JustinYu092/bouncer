@@ -1,7 +1,10 @@
-"""Runs offline: shows the three ways to use bouncer."""
+"""Runs offline: check text, guard a tool, check an HTTP response, then report."""
+
+from types import SimpleNamespace
 
 import bouncer
 from bouncer import check, guard
+from bouncer.adapters.httpx import check_response
 
 bouncer.configure("bouncer.jsonl")  # optional: log metadata for `bouncer report`
 
@@ -28,4 +31,16 @@ def fetch_page(url: str) -> str:
 print(fetch_page("https://shop.example.com/item"))
 # [bouncer] The fetched content was withheld: blocked (...). Do not retry ...
 
-# 3. Then, in a terminal:  bouncer report bouncer.jsonl
+# 3. Check an HTTP response in one call. httpx and requests responses both work;
+#    this stand-in has the same attributes (status, headers, final URL, request URL).
+resp = SimpleNamespace(
+    status_code=403,
+    headers={},
+    text=blocked,
+    url="https://shop.example.com/item",
+    request=SimpleNamespace(url="https://shop.example.com/item"),
+    history=[],
+)
+print(check_response(resp))  # BLOCK blocked (0.95): HTTP 403
+
+# 4. Then, in a terminal:  bouncer report bouncer.jsonl
