@@ -541,3 +541,116 @@ good/real-account-error-modal-long.md:
   status: 200
   url: https://www.elektramat.nl/
   note: trimmed from a real Firecrawl run
+
+# From a 10,000-site North America crawl with headless Chromium in GitHub Actions (Dec 2026), trimmed.
+bad/na-incapsula-unsuccessful.html:
+  expect: blocked
+  status: 200
+  url: https://tickets.mirvish.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-maintenance-title.html:
+  expect: http_error
+  status: 200
+  url: https://www.celebritycruises.com/
+  note: headless Chromium from a datacenter IP, trimmed
+good/na-short-index-page.html:
+  expect: ok
+  status: 200
+  url: https://courses.cs.washington.edu/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-browser-deprecated.html:
+  expect: js_shell
+  status: 200
+  url: https://music.youtube.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-akamai-reference.html:
+  expect: blocked
+  status: 200
+  url: https://www.dillards.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-something-went-wrong.html:
+  expect: http_error
+  status: 200
+  url: https://protect.checkpoint.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-anubis-denied.html:
+  expect: blocked
+  status: 200
+  url: https://catalog.library.nashville.gov/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-weblogic-default.html:
+  expect: empty
+  status: 200
+  url: https://hreapp.hamilton.ca/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-session-expired.html:
+  expect: http_error
+  status: 200
+  url: https://wf.employeebenefitservice.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-url-rejected.html:
+  expect: blocked
+  status: 200
+  url: https://www.vacationstogo.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-redirect-countdown.html:
+  expect: redirected
+  status: 200
+  url: https://portal-01.logis-cloud.com/
+  note: headless Chromium from a datacenter IP, trimmed
+good/na-clinic-queue.html:
+  expect: ok
+  status: 200
+  url: https://0332140.waitwell.ca/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-confirm-human.html:
+  expect: captcha
+  status: 202
+  url: https://www.remax.ca/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-vpn-detected.html:
+  expect: blocked
+  status: 200
+  url: https://ffsng.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-verification-failed.html:
+  expect: captcha
+  status: 202
+  url: https://forums.redflagdeals.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-sitecaptcha.html:
+  expect: captcha
+  status: 200
+  url: https://www.kayak.com/
+  final_url: https://www.kayak.com/sitecaptcha.html
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-iis-listing.html:
+  expect: empty
+  status: 200
+  url: https://ftp.dot.state.oh.us/
+  note: headless Chromium from a datacenter IP, trimmed
+good/na-bilingual-splash.html:
+  expect: ok
+  status: 200
+  url: https://www.parl.ca/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-shopify-geo-block.html:
+  expect: blocked
+  status: 200
+  url: https://blnts.com/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-under-construction.html:
+  expect: empty
+  status: 200
+  url: https://events.ifma.org/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-errors-occurred.html:
+  expect: http_error
+  status: 200
+  url: https://vhr.carfax.ca/
+  note: headless Chromium from a datacenter IP, trimmed
+bad/na-403-dash-forbidden.html:
+  expect: blocked
+  status: 200
+  url: https://hofleads.net/
+  note: headless Chromium from a datacenter IP, trimmed
