@@ -1,8 +1,8 @@
 """Build a fair URL sample for benchmarks/run_urls.py.
 
-Source: the Chrome UX Report (CrUX) top-sites list, cached as CSV in
-https://github.com/rikur/crux-top-lists (origins people actually visit in Chrome,
-bucketed by popularity rank). Bouncer's authors don't pick the sites: the script
+Source: the Chrome UX Report (CrUX) top-sites lists, published monthly as CSV in
+https://github.com/zakird/crux-top-lists (origins people actually visit in Chrome,
+bucketed by popularity rank; global or per country). Bouncer's authors don't pick the sites: the script
 draws them at random from each popularity tier with a fixed seed, so anyone can
 regenerate the exact same list.
 
@@ -10,6 +10,8 @@ regenerate the exact same list.
     python benchmarks/make_url_list.py --per-tier 100 --seed 7
     python benchmarks/make_url_list.py --tiers 1000 10000 100000 1000000 --per-tier 125 \
         --seed 20261205 --exclude benchmarks/urls/crux-sample.txt --out benchmarks/urls/crux-batch2.txt
+    python benchmarks/make_url_list.py --country us ca --per-tier 1430 --tiers 1000 5000 10000 50000 \
+        100000 500000 1000000 --out benchmarks/urls/na-10k.txt     # sites popular in the US and Canada
 
 Excluded before sampling:
   - adult sites: the Block List Project's porn list (public domain,
@@ -31,18 +33,18 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = ROOT / ".cache" / "external" / "crux-top-lists"
+CACHE = ROOT / ".cache" / "external" / "crux-top-lists-zakird"
 BLOCK_CACHE = ROOT / ".cache" / "external" / "blocklistproject"
 BLOCK_REPO = "https://github.com/blocklistproject/Lists"
-REPO = "https://github.com/rikur/crux-top-lists"
-FILE = "data/global/current.csv.gz"
+REPO = "https://github.com/zakird/crux-top-lists"
+GLOBAL_FILE = "data/global/current.csv.gz"
 
 TIERS = [1000, 10000, 100000]  # sample from rank <= 1k, 1k-10k, 10k-100k
 
 ADULT = re.compile(
     r"porn|xxx|xnxx|xvideo|xhamster|sex|hentai|nsfw|onlyfans|fap|nude|erotic|escort|"
     r"camgirl|chaturbate|stripchat|bongacams|livejasmin|spankbang|redtube|youporn|brazzers|"
-    r"milf|boobs|adult|18\+|jav|rule34|e-hentai|nhentai|pussy|tits|fuck|slut|cumshot|blowjob|anal|bdsm|fetish|lesbian|gay(?!ming)|18comic|doujin|manhwa18|doublelist|hookup|avtub|toon\d|girlsthread|lover\.pp|rainbow-ch|imgsrc|leakzone|eroxx|xhwebsite|xhamster|xhopen|bokep|jilbab|hentai|ecchi",
+    r"milf|boobs|adult|18\+|jav|rule34|e-hentai|nhentai|pussy|tits|fuck|slut|cumshot|blowjob|anal|bdsm|fetish|lesbian|gay(?!ming)|18comic|doujin|manhwa18|doublelist|hookup|avtub|toon\d|girlsthread|lover\.pp|rainbow-ch|imgsrc|leakzone|eroxx|hotpic|affairs|listcrawler|xhwebsite|xhamster|xhopen|bokep|jilbab|hentai|ecchi",
     re.I,
 )
 ACCOUNT_SUBDOMAIN = re.compile(
@@ -68,8 +70,15 @@ NEEDS_ACCOUNT = {
 }
 
 
-def fetch() -> Path:
-    if not (CACHE / FILE).exists():
+def _git(*args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(CACHE), *args], check=True, capture_output=True, text=True
+    ).stdout
+
+
+def fetch(country: str | None = None) -> Path:
+    """Path to the global list, or to the newest monthly list for a country code."""
+    if not (CACHE / ".git").exists():
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             [
@@ -79,16 +88,22 @@ def fetch() -> Path:
                 "--depth",
                 "1",
                 "--filter=blob:none",
-                "--sparse",
+                "--no-checkout",
                 REPO,
                 str(CACHE),
             ],
             check=True,
         )
-        subprocess.run(
-            ["git", "-C", str(CACHE), "sparse-checkout", "set", "--no-cone", "/" + FILE], check=True
-        )
-    return CACHE / FILE
+    if country:
+        months = _git("ls-tree", "--name-only", "HEAD", f"data/country/{country}/").split()
+        if not months:
+            raise SystemExit(f"no CrUX list for country {country!r}")
+        file = max(months)
+    else:
+        file = GLOBAL_FILE
+    if not (CACHE / file).exists():
+        _git("checkout", "HEAD", "--", file)
+    return CACHE / file
 
 
 def fetch_blocklist() -> set:
@@ -141,6 +156,12 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=20261204)
     ap.add_argument("--tiers", type=int, nargs="+", default=TIERS)
     ap.add_argument(
+        "--country",
+        nargs="*",
+        default=[],
+        help="two-letter codes (us ca ...): sample sites popular there instead of worldwide",
+    )
+    ap.add_argument(
         "--exclude",
         type=Path,
         nargs="*",
@@ -150,10 +171,18 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "benchmarks" / "urls" / "crux-sample.txt")
     args = ap.parse_args()
 
+    # An origin popular in several of the countries keeps its best (lowest) rank.
+    best: dict[str, int] = {}
+    sources = []
+    for path in [fetch(c.lower()) for c in args.country] or [fetch()]:
+        sources.append(path.relative_to(CACHE).as_posix())
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                o, r = row["origin"], int(row["rank"])
+                best[o] = min(r, best.get(o, r))
     by_rank: dict[int, list[str]] = {}
-    with gzip.open(fetch(), "rt", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            by_rank.setdefault(int(row["rank"]), []).append(row["origin"])
+    for o, r in best.items():
+        by_rank.setdefault(r, []).append(o)
 
     BLOCKED.update(fetch_blocklist())
     seen = set()
@@ -175,10 +204,11 @@ def main() -> int:
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     header = [
-        "# Random sample of Chrome UX Report top sites (github.com/rikur/crux-top-lists, current.csv)",
+        f"# Random sample of Chrome UX Report top sites (github.com/zakird/crux-top-lists: {', '.join(sources)})",
         "# Generated by benchmarks/make_url_list.py "
         + " ".join(
-            [f"--tiers {' '.join(map(str, args.tiers))}", f"--per-tier {args.per_tier}"]
+            ([f"--country {' '.join(args.country)}"] if args.country else [])
+            + [f"--tiers {' '.join(map(str, args.tiers))}", f"--per-tier {args.per_tier}"]
             + [f"--seed {args.seed}"]
             + (
                 [f"--exclude {' '.join(f.as_posix() for f in args.exclude)}"]

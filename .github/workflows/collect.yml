@@ -1,0 +1,83 @@
+name: Collect pages
+
+# Visits a URL list with headless Chromium in parallel shards, checks every page
+# with bouncer and uploads the results (kept two weeks, never committed).
+# Run it from the Actions tab, or: gh workflow run collect.yml -f list=... -f shards=20
+
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: URL list
+        default: benchmarks/urls/na-10k.txt
+      shards:
+        description: Parallel jobs (max 20)
+        default: "20"
+      limit:
+        description: URLs per shard (0 = all)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - id: p
+        run: |
+          n=$(( ${{ inputs.shards }} > 20 ? 20 : ${{ inputs.shards }} ))
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 -c "print(list(range($n)))")" >> "$GITHUB_OUTPUT"
+
+  crawl:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e . playwright==1.65.3 && python -m playwright install --with-deps chromium
+      - run: >
+          python benchmarks/crawl.py run "${{ inputs.list }}"
+          --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.n }} --limit ${{ inputs.limit }} --out crawl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crawl-shard-${{ matrix.shard }}
+          path: crawl/
+          retention-days: 14
+
+  summary:
+    needs: crawl
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: crawl-shard-*
+          path: crawl
+          merge-multiple: true
+      - run: |
+          python benchmarks/crawl.py summary crawl
+          { echo '```'; cat crawl/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crawl-review
+          path: |
+            crawl/summary.txt
+            crawl/review.json
+          retention-days: 14
