@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
+- `benchmarks/crawl.py` saves open Shadow DOM content (msn.com-style web components no longer look empty) and records `shadow_roots`, `len_light` and `len`; `summary` counts pages recovered from Shadow DOM.
 
 ## [0.2.4] - 2026-12-05
 

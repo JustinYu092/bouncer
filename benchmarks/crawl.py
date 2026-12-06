@@ -51,6 +51,66 @@ ADULT_TEXT = re.compile(
     re.I,
 )
 
+# Serialize the page with every open shadow root inlined (Chromium's getHTML).
+# Closed roots are unreachable from script and are left out.
+SHADOW_JS = """() => {
+  const roots = [];
+  const walk = (node) => {
+    for (const el of node.querySelectorAll('*')) {
+      if (el.shadowRoot) { roots.push(el.shadowRoot); walk(el.shadowRoot); }
+    }
+  };
+  walk(document);
+  if (!roots.length) return {html: null, roots: 0};
+  const root = document.documentElement;
+  const dt = document.doctype ? '<!DOCTYPE ' + document.doctype.name + '>' : '';
+  // getHTML() is the inner HTML; put the <html ...> tag itself back around it
+  const tag = root.cloneNode(false).outerHTML.slice(0, -'</html>'.length);
+  const inner = root.getHTML({serializableShadowRoots: true, shadowRoots: roots});
+  return {html: dt + tag + inner + '</html>', roots: roots.length};
+}"""
+# <template> content is not visible text to bouncer, so shadow-root templates are
+# turned into plain elements inside their host. Script/style bodies are matched
+# whole so a "<template" string inside them is left alone.
+_TEMPLATE_TOKEN = re.compile(
+    r"<(script|style)\b[^>]*>.*?</\1\s*>|<template\b([^>]*)>|</template\s*>", re.I | re.S
+)
+_SHADOW_ATTR = re.compile(r"\bshadowrootmode\s*=", re.I)
+
+
+def flatten_shadow(html: str) -> str:
+    """Replace each <template shadowrootmode=...> with a <div> so its text is visible."""
+    stack: list[bool] = []
+
+    def sub(m: re.Match) -> str:
+        tok = m.group(0)
+        if m.group(1):
+            return tok
+        if tok.startswith("</"):
+            return "</div>" if stack and stack.pop() else tok
+        is_shadow = bool(_SHADOW_ATTR.search(m.group(2) or ""))
+        stack.append(is_shadow)
+        return "<div data-shadowroot>" if is_shadow else tok
+
+    return _TEMPLATE_TOKEN.sub(sub, html)
+
+
+def _utf8(s: str) -> str:
+    # lone surrogates (broken emoji) can't be written as UTF-8
+    return s.encode("utf-8", "replace").decode("utf-8")
+
+
+async def page_html(page) -> tuple[str, str, int]:
+    """Return (light-DOM HTML, HTML with open shadow roots flattened in, root count)."""
+    light = _utf8(await page.content())
+    try:
+        got = await page.evaluate(SHADOW_JS)
+    except Exception:
+        return light, light, 0
+    if not got or not got.get("html"):
+        return light, light, 0
+    return light, flatten_shadow(_utf8(got["html"])), int(got.get("roots") or 0)
+
 
 def read_urls(path: Path) -> list[str]:
     return [
@@ -86,10 +146,10 @@ async def visit(browser, url: str, timeout_ms: int) -> dict:
         # give client-side pages a moment to render, as a scraper would
         with contextlib.suppress(Exception):
             await page.wait_for_load_state("networkidle", timeout=8_000)
-        # lone surrogates (broken emoji) can't be written as UTF-8
-        html = (await page.content()).encode("utf-8", "replace").decode("utf-8")
-        title = (await page.title()).encode("utf-8", "replace").decode("utf-8")
+        light, html, roots = await page_html(page)
+        title = _utf8(await page.title())
         text, _ = visible_text(html)
+        light_len = len(visible_text(light)[0]) if roots else len(text)
         if ADULT_TEXT.search(title + " " + text[:3000]):
             rec["skipped"] = "adult"
             return rec
@@ -101,6 +161,9 @@ async def visit(browser, url: str, timeout_ms: int) -> dict:
             title=title,
             html=html[:MAX_HTML],
             truncated=len(html) > MAX_HTML,
+            shadow_roots=roots,
+            len_light=light_len,
+            len=len(text),
         )
         v = bouncer.check(
             html,
@@ -178,11 +241,16 @@ def summary(args) -> int:
     blocked = sum(1 for r in fetched if r.get("blocked"))
     skipped = Counter(r["skipped"] for r in rows if r.get("skipped"))
     errors = sum(1 for r in rows if r.get("error"))
+    # only crawls made after shadow-root support record len_light
+    recovered = sum(1 for r in fetched if r.get("len_light") == 0 and (r.get("len") or 0) > 0)
+    with_shadow = sum(1 for r in fetched if r.get("shadow_roots"))
     lines = [
         f"URLs: {len(rows)}   fetched: {len(fetched)}   errors: {errors}   "
         f"skipped: {', '.join(f'{k} {v}' for k, v in skipped.items()) or 'none'}",
         f"Flagged: {sum(v for k, v in cats.items() if k != 'ok')}   withheld from LLM: {blocked}"
         + (f" ({blocked / len(fetched):.1%})" if fetched else ""),
+        f"Shadow DOM: {with_shadow} pages with open shadow roots, "
+        f"{recovered} recovered from Shadow DOM (no text without it)",
         "",
         "By category:",
         *(f"  {k:<18}{v:>6}" for k, v in cats.most_common() if k != "ok"),
@@ -198,7 +266,12 @@ def summary(args) -> int:
                 k: r.get(k)
                 for k in ("url", "final", "status", "title", "category", "rule", "blocked")
             }
-            | {"len": len(t), "preview": t[:500]}
+            | {
+                "len": len(t),
+                "len_light": r.get("len_light"),
+                "shadow_roots": r.get("shadow_roots"),
+                "preview": t[:500],
+            }
         )
     (args.dir / "review.json").write_text(
         json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8"
