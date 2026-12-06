@@ -18,6 +18,7 @@
 - `benchmarks/urls/intl3-5k.txt` (AR, CL, CO, PE, NG, ZA, EG, SA, AE) and `intl4-6k.txt` (PH, MY, PK, UA, RO, CZ, NL, SE, AU): 11,180 more homepages.
 - `benchmarks/urls/intl5-5k.txt` (TW, HK, SG, NZ, IL, GR, PT, HU, KZ) and `intl6-5k.txt` (BE, AT, CH, DK, NO, FI, IE, KE, MA): 10,320 more homepages.
 - `generic/js-required` drops the Create React App `<noscript>` line, which stays on pages after they render.
+- `generic/cloudflare-markers` counts `cf-browser-verification` only as an element id or class, not as a string in a site's own script.
 
 ## [0.2.4] - 2026-12-05
 
