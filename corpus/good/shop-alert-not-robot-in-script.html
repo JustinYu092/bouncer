@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="ru"><head><title>Чайная лавка</title></head>
+<body><nav>Каталог Доставка Контакты</nav>
+<main><h1>Чайная лавка у вокзала</h1><p>Листовой чай, травяные сборы и сладости к чаю. Работаем каждый день с 9 до 21 часа, доставка по городу в день заказа.</p>
+<form id="callback"><input name="phone" placeholder="Телефон"><label><input type="checkbox" id="human"> Я не робот</label><button>Перезвоните мне</button></form></main>
+<script>document.getElementById('callback').onsubmit=function(e){if(!document.getElementById('human').checked){e.preventDefault();alert('Пожалуйста, подтвердите, что вы не робот');}};</script>
+</body></html>

@@ -19,6 +19,7 @@
 - `benchmarks/urls/intl5-5k.txt` (TW, HK, SG, NZ, IL, GR, PT, HU, KZ) and `intl6-5k.txt` (BE, AT, CH, DK, NO, FI, IE, KE, MA): 10,320 more homepages.
 - `generic/js-required` drops the Create React App `<noscript>` line, which stays on pages after they render.
 - `generic/cloudflare-markers` counts `cf-browser-verification` only as an element id or class, not as a string in a site's own script.
+- `generic/captcha` adds human-check wording in French, Spanish, Slovak, Czech and Russian plus two English variants, and skips script bodies.
 
 ## [0.2.4] - 2026-12-05
 
