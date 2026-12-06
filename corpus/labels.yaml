@@ -159,6 +159,11 @@ bad/you-have-been-blocked.txt:
   expect: blocked
   status: 200
   url: https://news.example.org/story
+bad/recaptcha-rendered-checkbox.html:
+  expect: captcha
+  note: 'rendered reCAPTCHA checkbox iframe only, no challenge wording'
+  status: 200
+  url: https://www.travel.example/
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -664,3 +669,8 @@ bad/captcha-widget-only.html:
   status: 200
   url: https://shop.example.com/item/77
   note: 'bare hCaptcha widget, no phrase marker and no password field'
+good/short-home-invisible-recaptcha.html:
+  expect: ok
+  note: 'short homepage with only the invisible reCAPTCHA badge'
+  status: 200
+  url: https://beatline.example/

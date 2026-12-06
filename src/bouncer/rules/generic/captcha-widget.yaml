@@ -7,6 +7,11 @@ confidence: 0.8
 max_length: 600
 match:
   any:
-    - contains: "g-recaptcha"
+    # A visible reCAPTCHA checkbox, rendered (anchor iframe) or not yet rendered
+    # (widget element). Invisible reCAPTCHA and v3 only add a corner badge and a
+    # hidden g-recaptcha-response field, which ordinary short pages carry too.
+    # A g-recaptcha class on a button is the invisible variant bound to it.
+    - regex: 'recaptcha/(?:api2|enterprise)/anchor\?[^"''>]*size=(?:normal|compact)'
+    - regex: '<(?!button\b)[a-z]+\b(?![^>]*invisible)[^>]*\bclass=["''][^"'']*\bg-recaptcha\b(?!-)[^>]*>'
     - contains: "h-captcha"
     - contains: "cf-turnstile"
