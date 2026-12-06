@@ -164,6 +164,17 @@ bad/recaptcha-rendered-checkbox.html:
   note: 'rendered reCAPTCHA checkbox iframe only, no challenge wording'
   status: 200
   url: https://www.travel.example/
+bad/shop-storefront-password.html:
+  expect: login_wall
+  note: 'online shop locked behind its storefront password page'
+  status: 200
+  url: https://petalpine.example/
+  final_url: https://petalpine.example/password
+bad/school-offline.html:
+  expect: gone
+  note: 'course site that says the school is offline'
+  status: 200
+  url: https://brightpath.example/
 good/access-code-sent.txt:
   expect: ok
   status: 200

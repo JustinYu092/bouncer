@@ -11,9 +11,11 @@ from . import Response
 # Whole path words only: /login, /Account/Login, /v3/signin, /logon/LogonPoint, /login-wall,
 # but not /designing or /blogging. Case matters so camelCase (LogonPoint) still splits.
 _LOGIN_PATH = re.compile(
-    r"(?<![a-z])(?i:log-?in|log-?on|sign-?in|sign_in|iniciar[-_]sesi[oó]n|anmelden|connexion)(?![a-z])"
+    r"(?<![a-z])(?i:log-?in|log-?on|sign-?in|sign_in|iniciar[-_]sesi[oó]n|anmelden|connexion"
+    r"|dang-?nhap|giris|logowanie)(?![a-z])"
 )
 _LOGIN_HOSTS = ("login.microsoftonline.com", "login.live.com")
+_LOGIN_HOST_PREFIX = ("login.", "signin.", "sso.", "auth.")
 # Sign-in screens are short; a long page that merely went through a login URL is real content.
 MAX_LEN = 2000
 
@@ -23,7 +25,12 @@ def _is_login(url: str | None) -> bool:
         return False
     u = urlparse(url)
     host = (u.hostname or "").lower()
-    return host in _LOGIN_HOSTS or bool(_LOGIN_PATH.search(u.path))
+    return (
+        host in _LOGIN_HOSTS
+        or host.startswith(_LOGIN_HOST_PREFIX)
+        or bool(_LOGIN_PATH.search(u.path))
+        or bool(_LOGIN_PATH.search(u.fragment))
+    )
 
 
 def detect(r: Response) -> Finding | None:

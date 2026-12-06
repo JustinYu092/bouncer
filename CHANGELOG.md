@@ -6,6 +6,7 @@
 - A sign-in form with a reCAPTCHA, hCaptcha or Turnstile widget is `login_wall`, not `captcha`; a bare widget page is still `captcha` (`generic/captcha-widget`).
 - `generic/captcha-widget` matches only a visible reCAPTCHA checkbox, not the invisible badge or v3 field that ordinary pages carry; `generic/captcha` adds "confirm that you are a real user".
 - Capped rules no longer read `<style>` bodies, and a new `skip_scripts` rule option (set on soft-404, rate-limit, login-wall and captcha-widget) keeps script strings from blocking ordinary pages.
+- Login redirects also count `login.`/`sso.`/`auth.`/`signin.` hosts, `#/login` routes and Vietnamese, Turkish and Polish login paths; new `generic/store-password` rule; `site-closed` and `login-wall` gain "this school is offline" and "sign up to continue".
 
 ## [0.2.4] - 2026-12-05
 

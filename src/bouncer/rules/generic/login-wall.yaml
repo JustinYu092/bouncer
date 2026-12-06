@@ -14,3 +14,4 @@ match:
     - contains: "please log in to view"
     - contains: "sign in to view"
     - contains: "create an account to continue"
+    - contains: "sign up to continue"
