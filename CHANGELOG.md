@@ -10,6 +10,7 @@
 - Login redirects also count `login.`/`sso.`/`auth.`/`signin.` hosts, `#/login` routes and Vietnamese, Turkish and Polish login paths; new `generic/store-password` rule; `site-closed` and `login-wall` gain "this school is offline" and "sign up to continue".
 - Short pages that only load Cloudflare Turnstile are no longer blocked as challenges; new `generic/geo-restricted` rule for "IP address is not within the scope of our services" pages.
 - `generic/login-form` recognizes sign-in forms in Polish, Czech, Russian, Turkish, Vietnamese, Indonesian, Italian, Dutch, Thai and Arabic.
+- `benchmarks/crawl.py` saves open Shadow DOM content (msn.com-style web components no longer look empty) and records `shadow_roots`, `len_light` and `len`; `summary` counts pages recovered from Shadow DOM.
 
 ## [0.2.4] - 2026-12-05
 
