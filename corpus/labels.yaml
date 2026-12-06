@@ -159,6 +159,16 @@ bad/you-have-been-blocked.txt:
   expect: blocked
   status: 200
   url: https://news.example.org/story
+bad/login-form-polish.html:
+  expect: login_wall
+  note: 'Polish sign-in form (Hasło / Zapomniałeś hasła?)'
+  status: 200
+  url: https://benefity.example/
+bad/login-form-russian.html:
+  expect: login_wall
+  note: 'Russian sign-in form (Пароль / Забыли пароль?)'
+  status: 200
+  url: https://pets.example/
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -654,3 +664,8 @@ bad/na-403-dash-forbidden.html:
   status: 200
   url: https://hofleads.net/
   note: headless Chromium from a datacenter IP, trimmed
+good/polish-article-with-login-box.html:
+  expect: ok
+  note: 'Polish article with a sidebar sign-in box, past the login-form length cap'
+  status: 200
+  url: https://ogrod.example/planowanie

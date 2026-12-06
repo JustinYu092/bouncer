@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
+- `generic/login-form` recognizes sign-in forms in Polish, Czech, Russian, Turkish, Vietnamese, Indonesian, Italian, Dutch, Thai and Arabic.
 
 ## [0.2.4] - 2026-12-05
 

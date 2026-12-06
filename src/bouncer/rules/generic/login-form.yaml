@@ -5,5 +5,5 @@ confidence: 0.85
 max_length: 400
 match:
   all:
-    - regex: "password|contraseña|senha|passwort|mot de passe|κωδικ|パスワード|密码|비밀번호|\\bclave\\b"
-    - regex: "forgot|olvid|esquec|vergessen|oubli|ανάκτηση|忘れ|忘记|잊"
+    - regex: "password|contraseña|senha|passwort|mot de passe|κωδικ|パスワード|密码|비밀번호|\\bclave\\b|hasł|heslo|пароль|şifre|mật khẩu|kata sandi|wachtwoord|รหัสผ่าน|كلمة (?:المرور|السر)"
+    - regex: "forgot|olvid|esquec|vergessen|oubli|ανάκτηση|忘れ|忘记|잊|zapomn|zapomě|забыл|unuttu|quên|lupa (?:kata sandi|password)|dimentica|vergeten|ลืม|نسيت"
