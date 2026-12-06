@@ -3,6 +3,8 @@ category: captcha
 description: Generic CAPTCHA / human verification page
 confidence: 0.9
 max_length: 600
+# Form scripts and translation bundles carry these phrases as alert or label text.
+skip_scripts: true
 match:
   any:
     - contains: "verify you are human"
@@ -16,3 +18,13 @@ match:
     - contains: "shieldsquare captcha"
     - contains: "we couldn't verify your browser"
     - contains: "we couldn’t verify your browser"
+    # Other languages and vendors' wording, from crawled challenge pages.
+    - contains: "let's make sure you're human"
+    - contains: "let’s make sure you’re human"
+    - contains: "complete this simple security check"
+    - contains: "contrôle anti-robot"
+    - contains: "et non un robot"
+    - contains: "nos hace pensar que usted es un bot"
+    - contains: "že nie ste robot"
+    - contains: "že jste člověk"
+    - contains: "что вы не робот"
