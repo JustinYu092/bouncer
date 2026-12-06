@@ -3,9 +3,12 @@ category: js_shell
 description: '"Please enable JavaScript" page with no real content'
 confidence: 0.9
 max_length: 400
+# Not "you need to enable javascript to run this app": the Create React App
+# template keeps it in <noscript> even after the app renders real content.
+# Unrendered shells with that template are caught by the script-heavy and
+# emptiness detectors instead.
 match:
   any:
-    - contains: "you need to enable javascript to run this app"
     - contains: "please enable javascript"
     - contains: "javascript is disabled"
     - contains: "this site requires javascript"

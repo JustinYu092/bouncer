@@ -725,3 +725,8 @@ good/polish-article-with-login-box.html:
   note: 'Polish article with a sidebar sign-in box, past the login-form length cap'
   status: 200
   url: https://ogrod.example/planowanie
+good/react-app-rendered-noscript.html:
+  expect: ok
+  note: 'rendered React app that still carries the template noscript text'
+  status: 200
+  url: https://piacnaptar.example/
