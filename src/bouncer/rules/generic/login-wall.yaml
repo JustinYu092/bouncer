@@ -3,6 +3,8 @@ category: login_wall
 description: Content hidden behind a sign-in prompt
 confidence: 0.85
 max_length: 500
+# Sign-up flows keep "log in to continue" in their translation bundles.
+skip_scripts: true
 match:
   any:
     - contains: "sign in to continue"
@@ -12,3 +14,4 @@ match:
     - contains: "please log in to view"
     - contains: "sign in to view"
     - contains: "create an account to continue"
+    - contains: "sign up to continue"

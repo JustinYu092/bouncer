@@ -7,12 +7,10 @@ match:
   any:
     - contains: "verify you are human"
     - contains: "verify that you are human"
+    - contains: "confirm that you are a real user"
     - contains: "are you a robot"
     - contains: "i'm not a robot"
     - contains: "complete the security check"
-    - contains: "g-recaptcha"
-    - contains: "h-captcha"
-    - contains: "cf-turnstile"
     - contains: "please solve the captcha"
     - contains: "please solve this captcha"
     - contains: "shieldsquare captcha"

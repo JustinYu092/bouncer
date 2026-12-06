@@ -159,6 +159,22 @@ bad/you-have-been-blocked.txt:
   expect: blocked
   status: 200
   url: https://news.example.org/story
+bad/recaptcha-rendered-checkbox.html:
+  expect: captcha
+  note: 'rendered reCAPTCHA checkbox iframe only, no challenge wording'
+  status: 200
+  url: https://www.travel.example/
+bad/shop-storefront-password.html:
+  expect: login_wall
+  note: 'online shop locked behind its storefront password page'
+  status: 200
+  url: https://petalpine.example/
+  final_url: https://petalpine.example/password
+bad/school-offline.html:
+  expect: gone
+  note: 'course site that says the school is offline'
+  status: 200
+  url: https://brightpath.example/
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -654,3 +670,33 @@ bad/na-403-dash-forbidden.html:
   status: 200
   url: https://hofleads.net/
   note: headless Chromium from a datacenter IP, trimmed
+bad/login-form-recaptcha.html:
+  expect: login_wall
+  status: 200
+  url: https://app.example.com/login
+  note: 'sign-in form with a g-recaptcha div; login-form must win over the widget rule'
+bad/captcha-widget-only.html:
+  expect: captcha
+  status: 200
+  url: https://shop.example.com/item/77
+  note: 'bare hCaptcha widget, no phrase marker and no password field'
+good/short-home-invisible-recaptcha.html:
+  expect: ok
+  note: 'short homepage with only the invisible reCAPTCHA badge'
+  status: 200
+  url: https://beatline.example/
+good/restaurant-theme-css-password.html:
+  expect: ok
+  note: 'short homepage whose theme CSS styles password and forgot-password fields'
+  status: 200
+  url: https://www.frituur.example/
+good/game-with-404-in-bundle.html:
+  expect: ok
+  note: 'short app page with its 404 screen text only inside a script bundle'
+  status: 200
+  url: https://dailyroll.example/
+good/shop-with-hcaptcha-field-in-script.html:
+  expect: ok
+  note: 'short shop page whose script lists the h-captcha-response field name'
+  status: 200
+  url: https://sprouts.example/

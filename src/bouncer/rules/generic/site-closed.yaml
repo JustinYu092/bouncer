@@ -17,4 +17,5 @@ match:
     - contains: "seized by law enforcement"
     - contains: "this website has been seized"
     - contains: "this site is permanently closed"
+    - contains: "this school is offline"
     - regex: "<title>[^<]{0,60}\\bgoodbye\\.?\\s*</title>"

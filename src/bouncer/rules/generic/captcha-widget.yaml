@@ -1,0 +1,21 @@
+id: generic/captcha-widget
+category: captcha
+description: Short page built around a reCAPTCHA, hCaptcha or Turnstile widget
+# Below generic/login-form (0.85): a sign-in form that embeds one of these
+# widgets next to the password field is a login wall, not a challenge page.
+confidence: 0.8
+max_length: 600
+# Shop and form scripts list widget field names like h-captcha-response.
+skip_scripts: true
+match:
+  any:
+    # A visible reCAPTCHA checkbox, rendered (anchor iframe) or not yet rendered
+    # (widget element). Invisible reCAPTCHA and v3 only add a corner badge and a
+    # hidden g-recaptcha-response field, which ordinary short pages carry too.
+    # A g-recaptcha class on a button is the invisible variant bound to it.
+    - regex: 'recaptcha/(?:api2|enterprise)/anchor\?[^"''>]*size=(?:normal|compact)'
+    - regex: '<(?!button\b)[a-z]+\b(?![^>]*invisible)[^>]*\bclass=["''][^"'']*\bg-recaptcha\b(?!-)[^>]*>'
+    # hCaptcha and Turnstile widgets by class, not field names such as
+    # h-captcha-response that forms list in hidden inputs.
+    - regex: '\bclass=["''][^"'']*\bh-captcha\b(?!-)'
+    - regex: '\bclass=["''][^"'']*\bcf-turnstile\b(?!-)'

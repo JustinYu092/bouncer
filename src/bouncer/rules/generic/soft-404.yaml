@@ -3,6 +3,8 @@ category: not_found
 description: '"Page not found" returned with a success status'
 confidence: 0.85
 max_length: 500
+# Single-page apps ship their 404 screen text in script bundles.
+skip_scripts: true
 match:
   any:
     - contains: "page not found"

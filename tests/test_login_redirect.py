@@ -1,3 +1,5 @@
+import pytest
+
 from bouncer import check
 from bouncer.adapters.firecrawl import check_document
 
@@ -77,3 +79,35 @@ def test_login_word_boundaries():
         "https://a.example/v3/signin/identifier",
     ):
         assert _is_login(u), u
+
+
+@pytest.mark.parametrize(
+    "final",
+    [
+        "https://login.example.com/?returnURL=https%3a%2f%2fmail.example.com%2f",
+        "https://sso.example.edu/",
+        "https://auth.example.com/realms/x/protocol/openid-connect/auth?client_id=app",
+        "https://app.example.com/#/login",
+        "https://portal.example.com/#!/access/login",
+        "https://his.example.vn/web_his/dangnhap",
+        "https://b2b.example.com.tr/Giris",
+        "https://app.example.pl/logowanie",
+    ],
+)
+def test_more_sign_in_destinations(final):
+    v = check(SIGNIN, url="https://www.example.com/", final_url=final)
+    assert v.category == "login_wall" and v.rule_id == "login/redirect"
+
+
+@pytest.mark.parametrize(
+    "final",
+    [
+        "https://www.example.com/designing",
+        "https://www.example.com/#/catalog",
+        "https://authors.example.com/",
+        "https://www.example.com/blog/girisim",
+    ],
+)
+def test_lookalike_destinations_are_not_sign_in(final):
+    v = check("Real article text. " * 20, url="https://www.example.com/", final_url=final)
+    assert v.ok
