@@ -1,6 +1,19 @@
 #!/bin/sh
 # Blocks commits that contain secrets or personal data. Enable once per clone:
 #   git config core.hooksPath scripts/hooks
-PY=python3
-command -v $PY >/dev/null 2>&1 || PY=python
-exec $PY scripts/check_secrets.py --staged
+# Prefers the repo's .venv, then the first python3/python that actually runs
+# (skips the empty Windows Store python3 alias).
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+PY=
+for cand in .venv/Scripts/python.exe .venv/bin/python python3 python; do
+    if "$cand" -c "import sys" >/dev/null 2>&1; then
+        PY=$cand
+        break
+    fi
+done
+if [ -z "$PY" ]; then
+    echo "pre-commit: no working Python found (tried .venv, python3, python)" >&2
+    exit 1
+fi
+exec "$PY" scripts/check_secrets.py --staged

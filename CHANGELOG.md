@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
+- Windows: the async adapter test no longer trips its own no-network guard, and the pre-commit hook prefers `.venv` Python and skips the Store `python3` stub.
 
 ## [0.2.4] - 2026-12-05
 
