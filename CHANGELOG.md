@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
+- `benchmarks/urls/global-10k.txt`: 8,943 worldwide CrUX homepages not in earlier lists.
 
 ## [0.2.4] - 2026-12-05
 
