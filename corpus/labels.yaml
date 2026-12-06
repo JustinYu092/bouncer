@@ -190,6 +190,11 @@ bad/login-form-russian.html:
   note: 'Russian sign-in form (Пароль / Забыли пароль?)'
   status: 200
   url: https://pets.example/
+bad/cloudflare-browser-verification.html:
+  expect: blocked
+  note: 'older Cloudflare interstitial with the cf-browser-verification element'
+  status: 200
+  url: https://shop.example.com/
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -730,3 +735,8 @@ good/react-app-rendered-noscript.html:
   note: 'rendered React app that still carries the template noscript text'
   status: 200
   url: https://piacnaptar.example/
+good/site-script-names-cloudflare-markers.html:
+  expect: ok
+  note: 'company page whose own bot-check script lists Cloudflare marker names'
+  status: 200
+  url: https://northwind.example/
