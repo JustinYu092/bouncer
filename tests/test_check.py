@@ -207,6 +207,63 @@ def test_unbounded_marker_ignores_length_and_a_cap_still_applies():
     assert not check("cf-chl-widget", rules=[capped]).ok
 
 
+def test_capped_rules_ignore_style_bodies():
+    rule = parse_rule(
+        {
+            "id": "custom/forgot",
+            "category": "login_wall",
+            "max_length": 400,
+            "match": {"all": [{"contains": "password"}, {"contains": "forgot"}]},
+        }
+    )
+    css = "<style>input[type=password]{border:0}.forgot_password a{color:#666}</style>"
+    assert check(
+        f"<html><head>{css}</head><body><p>Our menu and opening hours.</p></body></html>",
+        rules=[rule],
+    ).ok
+    form = "<form><input type=password> <a href=/r>Forgot password?</a></form>"
+    assert not check(f"<html><body>{form}</body></html>", rules=[rule]).ok
+
+
+def test_skip_scripts_ignores_script_bodies_only_when_set():
+    data = {
+        "id": "custom/404",
+        "category": "not_found",
+        "max_length": 300,
+        "match": {"any": [{"contains": "page not found"}]},
+    }
+    text = "Roll one number each day and see where it lands on the daily leaderboard."
+    page = f'<html><body><p>{text}</p><script>t={{"404":"Page not found"}}</script></body></html>'
+    first = check(page, rules=[parse_rule(data)])
+    assert not first.ok and first.rule_id == "custom/404"
+    skipping = parse_rule({**data, "skip_scripts": True})
+    assert skipping.skip_scripts
+    assert check(page, rules=[skipping]).ok
+    assert not check("<html><body><h1>Page not found</h1></body></html>", rules=[skipping]).ok
+
+
+def test_skip_scripts_is_not_for_unbounded_rules():
+    with pytest.raises(RuleError):
+        parse_rule(
+            {
+                "id": "custom/bad",
+                "category": "blocked",
+                "unbounded": True,
+                "skip_scripts": True,
+                "match": {"any": [{"contains": "cf-chl"}]},
+            }
+        )
+    with pytest.raises(RuleError):
+        parse_rule(
+            {
+                "id": "custom/bad",
+                "category": "blocked",
+                "skip_scripts": "yes",
+                "match": {"any": [{"contains": "x"}]},
+            }
+        )
+
+
 def test_structural_markers_are_unbounded():
     rules = {r.id: r for r in bouncer.load_rules()}
     for rule_id in (

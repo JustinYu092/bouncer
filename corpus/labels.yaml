@@ -674,3 +674,18 @@ good/short-home-invisible-recaptcha.html:
   note: 'short homepage with only the invisible reCAPTCHA badge'
   status: 200
   url: https://beatline.example/
+good/restaurant-theme-css-password.html:
+  expect: ok
+  note: 'short homepage whose theme CSS styles password and forgot-password fields'
+  status: 200
+  url: https://www.frituur.example/
+good/game-with-404-in-bundle.html:
+  expect: ok
+  note: 'short app page with its 404 screen text only inside a script bundle'
+  status: 200
+  url: https://dailyroll.example/
+good/shop-with-hcaptcha-field-in-script.html:
+  expect: ok
+  note: 'short shop page whose script lists the h-captcha-response field name'
+  status: 200
+  url: https://sprouts.example/

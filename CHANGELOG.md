@@ -5,6 +5,7 @@
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
 - A sign-in form with a reCAPTCHA, hCaptcha or Turnstile widget is `login_wall`, not `captcha`; a bare widget page is still `captcha` (`generic/captcha-widget`).
 - `generic/captcha-widget` matches only a visible reCAPTCHA checkbox, not the invisible badge or v3 field that ordinary pages carry; `generic/captcha` adds "confirm that you are a real user".
+- Capped rules no longer read `<style>` bodies, and a new `skip_scripts` rule option (set on soft-404, rate-limit, login-wall and captcha-widget) keeps script strings from blocking ordinary pages.
 
 ## [0.2.4] - 2026-12-05
 

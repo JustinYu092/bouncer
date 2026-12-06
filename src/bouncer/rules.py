@@ -8,6 +8,7 @@ A rule file looks like this:
     confidence: 0.95
     max_length: 1500          # optional: only match if visible text is this short
     unbounded: false          # optional: true raises the cap to UNBOUNDED_MAX
+    skip_scripts: false       # optional: true also ignores <script> bodies
     url_contains: [example.com]   # optional: only for these sites
     match:
       any:                    # at least one must match
@@ -17,6 +18,10 @@ A rule file looks like this:
         - contains: "cloudflare"
 
 Matching is case-insensitive and runs on the raw response (HTML or markdown).
+A capped rule (not unbounded) skips <style> bodies, which never show text.
+Set skip_scripts on a phrase rule whose words also turn up in script bodies
+(translation bundles, library error messages) on ordinary pages. Unbounded
+rules always read the whole response: vendors put challenge markers in scripts.
 Set unbounded only for a marker ordinary page text does not contain. An
 unbounded rule must not also set max_length. It still stops at UNBOUNDED_MAX
 visible characters: a long real page can carry a vendor's overlay markup at
@@ -69,6 +74,7 @@ class Rule:
     unbounded: bool
     url_contains: Sequence[str]
     source: str
+    skip_scripts: bool = False
 
     @property
     def site_specific(self) -> bool:
@@ -80,7 +86,12 @@ class Rule:
         cap = UNBOUNDED_MAX if self.unbounded else self.max_length
         if cap is not None and r.visible_len > cap:
             return None
-        hay = r.raw_lower
+        if self.unbounded:
+            hay = r.raw_lower
+        elif self.skip_scripts:
+            hay = r.no_script_lower
+        else:
+            hay = r.no_style_lower
         if self.any and not any(c.test(hay) for c in self.any):
             return None
         if self.all and not all(c.test(hay) for c in self.all):
@@ -125,6 +136,11 @@ def parse_rule(data: dict, source: str = "<inline>") -> Rule:
         raise RuleError(f"{source}: unbounded must be true or false")
     if unbounded and data.get("max_length") is not None:
         raise RuleError(f"{source}: an unbounded rule does not take max_length")
+    skip_scripts = data.get("skip_scripts", False)
+    if not isinstance(skip_scripts, bool):
+        raise RuleError(f"{source}: skip_scripts must be true or false")
+    if unbounded and skip_scripts:
+        raise RuleError(f"{source}: an unbounded rule reads scripts; drop skip_scripts")
     urls = data.get("url_contains") or []
     if isinstance(urls, str):
         urls = [urls]
@@ -138,6 +154,7 @@ def parse_rule(data: dict, source: str = "<inline>") -> Rule:
         max_length=data.get("max_length"),
         unbounded=unbounded,
         url_contains=tuple(u.lower() for u in urls),
+        skip_scripts=skip_scripts,
         source=source,
     )
 

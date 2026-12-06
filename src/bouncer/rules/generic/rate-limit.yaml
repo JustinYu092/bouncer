@@ -3,6 +3,8 @@ category: rate_limited
 description: Rate-limit page returned as content
 confidence: 0.9
 max_length: 400
+# Analytics and session-recorder scripts carry "429: Too Many Requests" strings.
+skip_scripts: true
 match:
   any:
     - contains: "too many requests"
