@@ -5,6 +5,7 @@
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
 - `benchmarks/urls/global-10k.txt`: 8,943 worldwide CrUX homepages not in earlier lists.
 - Removed four adult sites the older CrUX URL lists still had (caught by the current filter).
+- `benchmarks/urls/intl-5k.txt`: 5,005 homepages popular in KR, JP, DE, FR, GB, BR, IN and ID; `make_url_list.py` retries a flaky first checkout from the CrUX clone.
 
 ## [0.2.4] - 2026-12-05
 

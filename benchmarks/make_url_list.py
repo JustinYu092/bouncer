@@ -102,7 +102,13 @@ def fetch(country: str | None = None) -> Path:
     else:
         file = GLOBAL_FILE
     if not (CACHE / file).exists():
-        _git("checkout", "HEAD", "--", file)
+        # In this blobless clone the first checkout of a file can fetch the blob and
+        # still fail with "unable to read sha1 file" (seen with Git for Windows);
+        # the blob is local by then, so one retry succeeds.
+        try:
+            _git("checkout", "HEAD", "--", file)
+        except subprocess.CalledProcessError:
+            _git("checkout", "HEAD", "--", file)
     return CACHE / file
 
 
