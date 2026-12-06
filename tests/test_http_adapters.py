@@ -6,6 +6,7 @@ import ast
 import asyncio
 import json
 import socket
+import threading
 from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -90,12 +91,36 @@ def _fetch(kind: str, url: str, *, follow: bool = True):
 
 @pytest.fixture(autouse=True)
 def _no_network(monkeypatch):
+    # On Windows, socket.socketpair() is emulated with a loopback connect, and
+    # the asyncio ProactorEventLoop uses it for its self-pipe. Let connect()
+    # through only while socketpair() is running; everything else is blocked.
+    real_connect = socket.socket.connect
+    real_socketpair = socket.socketpair
+    in_socketpair = threading.local()
+
     def boom(*args, **kwargs):
         del args, kwargs
         raise AssertionError("test tried to use the network")
 
+    def guarded_connect(self, address):
+        if getattr(in_socketpair, "active", False):
+            return real_connect(self, address)
+        return boom()
+
+    def guarded_socketpair(*args, **kwargs):
+        in_socketpair.active = True
+        try:
+            return real_socketpair(*args, **kwargs)
+        finally:
+            in_socketpair.active = False
+
     monkeypatch.setattr(socket, "create_connection", boom)
-    monkeypatch.setattr(socket.socket, "connect", boom)
+    monkeypatch.setattr(socket.socket, "connect", guarded_connect)
+    monkeypatch.setattr(socket, "socketpair", guarded_socketpair)
+    # The Windows proactor connects through IOCP ConnectEx, not socket.connect.
+    proactor = getattr(asyncio, "IocpProactor", None)
+    if proactor is not None:
+        monkeypatch.setattr(proactor, "connect", boom)
 
 
 def _check(kind: str):
