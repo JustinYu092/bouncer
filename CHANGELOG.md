@@ -4,6 +4,7 @@
 
 - `generic/captcha-widget` caps pages at 300 visible characters, so real pages with a CAPTCHA on a contact, search or payment form pass.
 - `benchmarks/urls/intl7-5k.txt` (EC, VE, UY, BO, PY, CR, DO, GT, GH, TZ, DZ, TN) and `intl8-5k.txt` (SK, HR, RS, BG, LT, LV, EE, BD, LK, JO, QA, KW): 10,320 more homepages.
+- `benchmarks/urls/intl9-4k.txt` (SI, BA, MK, AL, MD, GE, AM, AZ, UZ, MN, KH, NP, LB, OM) and `intl10-3k.txt` (ET, UG, RW, ZM, ZW, MZ, AO, CM, CI, SN, NI, HN, SV, PA, JM, TT): 7,740 more homepages.
 
 ## [0.2.5] - 2026-12-06
 
