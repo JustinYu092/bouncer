@@ -9,6 +9,7 @@
 - Capped rules no longer read `<style>` bodies, and a new `skip_scripts` rule option (set on soft-404, rate-limit, login-wall and captcha-widget) keeps script strings from blocking ordinary pages.
 - Login redirects also count `login.`/`sso.`/`auth.`/`signin.` hosts, `#/login` routes and Vietnamese, Turkish and Polish login paths; new `generic/store-password` rule; `site-closed` and `login-wall` gain "this school is offline" and "sign up to continue".
 - Short pages that only load Cloudflare Turnstile are no longer blocked as challenges; new `generic/geo-restricted` rule for "IP address is not within the scope of our services" pages.
+- `generic/login-form` recognizes sign-in forms in Polish, Czech, Russian, Turkish, Vietnamese, Indonesian, Italian, Dutch, Thai and Arabic.
 
 ## [0.2.4] - 2026-12-05
 

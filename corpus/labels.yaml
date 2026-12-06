@@ -180,6 +180,16 @@ bad/geo-restricted-ip.html:
   note: 'region block that also loads the Turnstile script'
   status: 200
   url: https://playwin.example/405
+bad/login-form-polish.html:
+  expect: login_wall
+  note: 'Polish sign-in form (Hasło / Zapomniałeś hasła?)'
+  status: 200
+  url: https://benefity.example/
+bad/login-form-russian.html:
+  expect: login_wall
+  note: 'Russian sign-in form (Пароль / Забыли пароль?)'
+  status: 200
+  url: https://pets.example/
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -710,3 +720,8 @@ good/short-home-with-turnstile.html:
   note: 'short homepage that loads the Cloudflare Turnstile script'
   status: 200
   url: https://www.ledgerly.example/
+good/polish-article-with-login-box.html:
+  expect: ok
+  note: 'Polish article with a sidebar sign-in box, past the login-form length cap'
+  status: 200
+  url: https://ogrod.example/planowanie
