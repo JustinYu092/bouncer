@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- `generic/captcha-widget` caps pages at 300 visible characters, so real pages with a CAPTCHA on a contact, search or payment form pass.
+- `benchmarks/urls/intl7-5k.txt` (EC, VE, UY, BO, PY, CR, DO, GT, GH, TZ, DZ, TN) and `intl8-5k.txt` (SK, HR, RS, BG, LT, LV, EE, BD, LK, JO, QA, KW): 10,320 more homepages.
+
+## [0.2.5] - 2026-12-06
+
+- 21 new labeled samples in the corpus, with the rules they needed.
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
 - Windows: the async adapter test no longer trips its own no-network guard, and the pre-commit hook prefers `.venv` Python and skips the Store `python3` stub.
 - A sign-in form with a reCAPTCHA, hCaptcha or Turnstile widget is `login_wall`, not `captcha`; a bare widget page is still `captcha` (`generic/captcha-widget`).
@@ -18,7 +24,8 @@
 - `benchmarks/urls/intl3-5k.txt` (AR, CL, CO, PE, NG, ZA, EG, SA, AE) and `intl4-6k.txt` (PH, MY, PK, UA, RO, CZ, NL, SE, AU): 11,180 more homepages.
 - `benchmarks/urls/intl5-5k.txt` (TW, HK, SG, NZ, IL, GR, PT, HU, KZ) and `intl6-5k.txt` (BE, AT, CH, DK, NO, FI, IE, KE, MA): 10,320 more homepages.
 - `generic/js-required` drops the Create React App `<noscript>` line, which stays on pages after they render.
-- `benchmarks/urls/intl7-5k.txt` (EC, VE, UY, BO, PY, CR, DO, GT, GH, TZ, DZ, TN) and `intl8-5k.txt` (SK, HR, RS, BG, LT, LV, EE, BD, LK, JO, QA, KW): 10,320 more homepages.
+- `generic/cloudflare-markers` counts `cf-browser-verification` only as an element id or class, not as a string in a site's own script.
+- `generic/captcha` adds human-check wording in French, Spanish, Slovak, Czech and Russian plus two English variants, and skips script bodies.
 
 ## [0.2.4] - 2026-12-05
 

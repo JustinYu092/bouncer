@@ -190,6 +190,26 @@ bad/login-form-russian.html:
   note: 'Russian sign-in form (Пароль / Забыли пароль?)'
   status: 200
   url: https://pets.example/
+bad/cloudflare-browser-verification.html:
+  expect: blocked
+  note: 'older Cloudflare interstitial with the cf-browser-verification element'
+  status: 200
+  url: https://shop.example.com/
+bad/captcha-check-russian.html:
+  expect: captcha
+  note: 'Russian human check that is only text'
+  status: 200
+  url: https://news.example.ru/
+bad/captcha-check-spanish.html:
+  expect: captcha
+  note: 'Spanish wording of a bot-manager block page'
+  status: 200
+  url: https://servicios.example.gob/
+bad/captcha-check-czech.html:
+  expect: captcha
+  note: 'Czech checkbox human check'
+  status: 200
+  url: https://obchod.example.cz/
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -730,3 +750,18 @@ good/react-app-rendered-noscript.html:
   note: 'rendered React app that still carries the template noscript text'
   status: 200
   url: https://piacnaptar.example/
+good/site-script-names-cloudflare-markers.html:
+  expect: ok
+  note: 'company page whose own bot-check script lists Cloudflare marker names'
+  status: 200
+  url: https://northwind.example/
+good/shop-alert-not-robot-in-script.html:
+  expect: ok
+  note: 'short shop page whose form script alerts "confirm you are not a robot"'
+  status: 200
+  url: https://chai.example.ru/
+good/payment-tool-with-recaptcha.html:
+  expect: ok
+  note: 'tax payment lookup page whose form shows a reCAPTCHA checkbox'
+  status: 200
+  url: https://pagos.example.gub.uy/

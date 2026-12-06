@@ -8,7 +8,9 @@ confidence: 0.97
 unbounded: true
 match:
   any:
-    - contains: "cf-browser-verification"
+    # As an id or class on the challenge element; sites' own bot-detection
+    # scripts list the bare name in regex strings.
+    - regex: "(?:id|class)=[\"'][^\"']*\\bcf-browser-verification\\b"
     - contains: "jschl-answer"
     - contains: "jschl_vc"
     - contains: "cf_chl_opt"
