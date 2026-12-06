@@ -175,6 +175,11 @@ bad/school-offline.html:
   note: 'course site that says the school is offline'
   status: 200
   url: https://brightpath.example/
+bad/geo-restricted-ip.html:
+  expect: blocked
+  note: 'region block that also loads the Turnstile script'
+  status: 200
+  url: https://playwin.example/405
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -700,3 +705,8 @@ good/shop-with-hcaptcha-field-in-script.html:
   note: 'short shop page whose script lists the h-captcha-response field name'
   status: 200
   url: https://sprouts.example/
+good/short-home-with-turnstile.html:
+  expect: ok
+  note: 'short homepage that loads the Cloudflare Turnstile script'
+  status: 200
+  url: https://www.ledgerly.example/
