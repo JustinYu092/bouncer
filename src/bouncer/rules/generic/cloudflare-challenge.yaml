@@ -6,5 +6,7 @@ max_length: 600
 match:
   any:
     - contains: "checking your browser before accessing"
-    - contains: "challenges.cloudflare.com"
+    # Not "challenges.cloudflare.com": short ordinary pages load the Turnstile
+    # widget from it (or dns-prefetch it), and real challenges carry the
+    # markers in cloudflare-markers.yaml or the phrases here.
     - contains: "enable javascript and cookies to continue"

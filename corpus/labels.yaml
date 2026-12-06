@@ -159,6 +159,11 @@ bad/you-have-been-blocked.txt:
   expect: blocked
   status: 200
   url: https://news.example.org/story
+bad/geo-restricted-ip.html:
+  expect: blocked
+  note: 'region block that also loads the Turnstile script'
+  status: 200
+  url: https://playwin.example/405
 good/access-code-sent.txt:
   expect: ok
   status: 200
@@ -654,3 +659,8 @@ bad/na-403-dash-forbidden.html:
   status: 200
   url: https://hofleads.net/
   note: headless Chromium from a datacenter IP, trimmed
+good/short-home-with-turnstile.html:
+  expect: ok
+  note: 'short homepage that loads the Cloudflare Turnstile script'
+  status: 200
+  url: https://www.ledgerly.example/

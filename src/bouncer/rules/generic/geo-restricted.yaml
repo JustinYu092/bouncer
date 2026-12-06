@@ -1,0 +1,8 @@
+id: generic/geo-restricted
+category: blocked
+description: Short page saying the visitor's IP address or region is not served
+confidence: 0.9
+max_length: 800
+match:
+  any:
+    - contains: "your ip address is not within the scope of our services"

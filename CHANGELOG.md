@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
+- Short pages that only load Cloudflare Turnstile are no longer blocked as challenges; new `generic/geo-restricted` rule for "IP address is not within the scope of our services" pages.
 
 ## [0.2.4] - 2026-12-05
 
