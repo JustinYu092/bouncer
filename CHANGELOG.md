@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-06
+
+- 21 new labeled samples in the corpus, with the rules they needed.
 - AGENTS.md, worktree setup scripts and `tasks/` briefs for running several coding agents in parallel (for example in Orca).
 - Windows: the async adapter test no longer trips its own no-network guard, and the pre-commit hook prefers `.venv` Python and skips the Store `python3` stub.
 - A sign-in form with a reCAPTCHA, hCaptcha or Turnstile widget is `login_wall`, not `captcha`; a bare widget page is still `captcha` (`generic/captcha-widget`).
