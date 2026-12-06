@@ -654,3 +654,13 @@ bad/na-403-dash-forbidden.html:
   status: 200
   url: https://hofleads.net/
   note: headless Chromium from a datacenter IP, trimmed
+bad/login-form-recaptcha.html:
+  expect: login_wall
+  status: 200
+  url: https://app.example.com/login
+  note: 'sign-in form with a g-recaptcha div; login-form must win over the widget rule'
+bad/captcha-widget-only.html:
+  expect: captcha
+  status: 200
+  url: https://shop.example.com/item/77
+  note: 'bare hCaptcha widget, no phrase marker and no password field'

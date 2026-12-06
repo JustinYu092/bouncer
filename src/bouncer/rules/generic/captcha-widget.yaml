@@ -1,0 +1,12 @@
+id: generic/captcha-widget
+category: captcha
+description: Short page built around a reCAPTCHA, hCaptcha or Turnstile widget
+# Below generic/login-form (0.85): a sign-in form that embeds one of these
+# widgets next to the password field is a login wall, not a challenge page.
+confidence: 0.8
+max_length: 600
+match:
+  any:
+    - contains: "g-recaptcha"
+    - contains: "h-captcha"
+    - contains: "cf-turnstile"
