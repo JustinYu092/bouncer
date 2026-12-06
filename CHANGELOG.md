@@ -18,6 +18,7 @@
 - `benchmarks/urls/intl3-5k.txt` (AR, CL, CO, PE, NG, ZA, EG, SA, AE) and `intl4-6k.txt` (PH, MY, PK, UA, RO, CZ, NL, SE, AU): 11,180 more homepages.
 - `benchmarks/urls/intl5-5k.txt` (TW, HK, SG, NZ, IL, GR, PT, HU, KZ) and `intl6-5k.txt` (BE, AT, CH, DK, NO, FI, IE, KE, MA): 10,320 more homepages.
 - `generic/js-required` drops the Create React App `<noscript>` line, which stays on pages after they render.
+- `benchmarks/urls/intl7-5k.txt` (EC, VE, UY, BO, PY, CR, DO, GT, GH, TZ, DZ, TN) and `intl8-5k.txt` (SK, HR, RS, BG, LT, LV, EE, BD, LK, JO, QA, KW): 10,320 more homepages.
 
 ## [0.2.4] - 2026-12-05
 
