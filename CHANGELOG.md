@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `generic/captcha-widget` caps pages at 300 visible characters, so real pages with a CAPTCHA on a contact, search or payment form pass.
+
 ## [0.2.5] - 2026-12-06
 
 - 21 new labeled samples in the corpus, with the rules they needed.

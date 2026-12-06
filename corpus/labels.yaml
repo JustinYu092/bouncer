@@ -760,3 +760,8 @@ good/shop-alert-not-robot-in-script.html:
   note: 'short shop page whose form script alerts "confirm you are not a robot"'
   status: 200
   url: https://chai.example.ru/
+good/payment-tool-with-recaptcha.html:
+  expect: ok
+  note: 'tax payment lookup page whose form shows a reCAPTCHA checkbox'
+  status: 200
+  url: https://pagos.example.gub.uy/
